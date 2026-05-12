@@ -1,0 +1,42 @@
+# --- Tool / local environment ---
+code_ds/.venv/
+code_ds/.continue/
+code_ds/.tmp_batch/
+code_ds/work/
+code_ds/tmp_logs/
+**/__pycache__/
+*.pyc
+*.log.lock
+
+# --- Vendor PDK & Milkyway (restore from lab SMIC path) ---
+code_ds/Physical_design/libs/
+code_ds/Physical_design/legacy_icc/
+code_ds/Logic_syn/libs/
+
+# --- ICC run database & large artifacts ---
+code_ds/Physical_design/ICC_flow/cnn_chip.mw/
+code_ds/Physical_design/ICC_flow/outputs/
+code_ds/Physical_design/ICC_flow/work/
+code_ds/Physical_design/ICC_flow/reports/
+
+# --- Huge PD reports (regenerate after ICC) ---
+code_ds/Design_sum/reports/cca.*.rpt
+
+# --- GDS/DEF & archives (use GitHub Releases or Git LFS if needed) ---
+code_ds/Design_sum/outputs/*.gdsii
+code_ds/Design_sum/outputs/*.def
+code_ds/Design_sum/outputs/cnn_chip.v
+code_ds/Design_sum/packages/
+code_ds/Design_sum/misc/work/
+code_ds/Design_sum/misc/tmp_logs/
+
+# --- Optional large datasets ---
+code_ds/CNN_test_data/
+
+# --- ModelSim local work dirs inside RTL tree ---
+code_ds/Raw_rtl/**/work/
+code_ds/Raw_rtl/legacy/**/work/
+
+# --- Backup / editor junk in flow dirs ---
+code_ds/**/*~
+code_ds/Physical_design/ICC_flow/scripts/command.log

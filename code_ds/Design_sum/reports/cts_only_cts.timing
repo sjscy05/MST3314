@@ -1,0 +1,150 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : cnn_chip
+Version: O-2018.06-SP1
+Date   : Mon Apr 13 16:33:23 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: slow   Library: slow
+	Parasitic source    : LPE
+	Parasitic mode      : RealRVirtualC
+	Extraction mode     : MIN_MAX
+	Extraction derating : 0/25/125
+
+Information: Percent of Arnoldi-based delays =  5.08%
+
+  Startpoint: data_in[1] (input port clocked by clk)
+  Endpoint: inst_CNN/sa1/sa1_channels[8].u_SA1_channel/row_loop[10].col_loop[0].genblk1.array_pe/data_in_buffer_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: INPUTS
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             9.13       9.13
+  input external delay                                    5.00      14.13 f
+  data_in[1] (in)                                         0.32      14.45 f
+  PIW_din1/C (PIW)                                        1.55      16.01 f
+  inst_CNN/data_in[1] (CNN_top)                           0.00      16.01 f
+  inst_CNN/sa1/data_in[1] (SA1)                           0.00      16.01 f
+  inst_CNN/sa1/U347/Y (BUFX20)                           35.68      51.68 f
+  inst_CNN/sa1/U88/Y (BUFX20)                             0.19      51.87 f
+  inst_CNN/sa1/U369/Y (BUFX20)                            0.18      52.05 f
+  inst_CNN/sa1/U359/Y (BUFX20)                            0.22      52.28 f
+  inst_CNN/sa1/U89/Y (BUFX16)                             0.20      52.48 f
+  inst_CNN/sa1/U91/Y (BUFX20)                             0.24      52.72 f
+  inst_CNN/sa1/sa1_channels[8].u_SA1_channel/data_in[1] (SA1_channel_9)
+                                                          0.00      52.72 f
+  inst_CNN/sa1/sa1_channels[8].u_SA1_channel/row_loop[10].col_loop[0].genblk1.array_pe/data_in_buffer_reg[1]/D (DFFRHQX1)
+                                                          0.00      52.72 f
+  data arrival time                                                 52.72
+
+  clock clk (rise edge)                                   7.00       7.00
+  clock network delay (propagated)                        8.81      15.81
+  clock uncertainty                                      -0.50      15.31
+  inst_CNN/sa1/sa1_channels[8].u_SA1_channel/row_loop[10].col_loop[0].genblk1.array_pe/data_in_buffer_reg[1]/CK (DFFRHQX1)
+                                                          0.00      15.31 r
+  library setup time                                     -0.32      14.99
+  data required time                                                14.99
+  --------------------------------------------------------------------------
+  data required time                                                14.99
+  data arrival time                                                -52.72
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -37.73
+
+
+  Startpoint: inst_CNN/enable_out_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: enable_out (output port clocked by clk)
+  Path Group: OUTPUTS
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        9.20       9.20
+  inst_CNN/enable_out_reg/CK (DFFRHQX4)                   0.00       9.20 r
+  inst_CNN/enable_out_reg/Q (DFFRHQX4)                    2.99      12.19 r
+  inst_CNN/enable_out (CNN_top)                           0.00      12.19 r
+  U7/Y (BUFX8)                                            2.63      14.82 r
+  U8/Y (BUFX20)                                           0.15      14.97 r
+  U9/Y (BUFX20)                                           0.13      15.10 r
+  PO8W_enable_out/PAD (PO8W)                              1.63      16.73 r
+  enable_out (out)                                        0.00      16.73 r
+  data arrival time                                                 16.73
+
+  clock clk (rise edge)                                   7.00       7.00
+  clock network delay (ideal)                             9.13      16.13
+  clock uncertainty                                      -0.50      15.63
+  output external delay                                  -5.00      10.63
+  data required time                                                10.63
+  --------------------------------------------------------------------------
+  data required time                                                10.63
+  data arrival time                                                -16.73
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -6.09
+
+
+  Startpoint: inst_CNN/temp_1[31].quant_1/temp2_reg[7]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: inst_CNN/buffer1/data_in_buffer_reg[251]
+            (falling edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        9.35       9.35
+  inst_CNN/temp_1[31].quant_1/temp2_reg[7]/CK (DFFRHQX1)
+                                                          0.00       9.35 r
+  inst_CNN/temp_1[31].quant_1/temp2_reg[7]/Q (DFFRHQX1)
+                                                          0.60       9.95 r
+  inst_CNN/u28721/Y (OAI22XL)                             0.25      10.20 f
+  inst_CNN/u28723/Y (OAI21X2)                             0.20      10.40 r
+  inst_CNN/u28724/Y (OAI221X2)                            0.14      10.54 f
+  inst_CNN/u28725/Y (OAI2BB1X2)                           0.13      10.67 r
+  inst_CNN/u28726/Y (OAI21X2)                             0.11      10.78 f
+  inst_CNN/u28729/Y (AOI21X2)                             0.18      10.96 r
+  inst_CNN/u28730/Y (AOI21X2)                             0.15      11.11 f
+  inst_CNN/u28732/Y (OAI21X2)                             0.21      11.32 r
+  inst_CNN/u28734/Y (AOI2BB1X4)                           0.24      11.56 r
+  inst_CNN/u28736/Y (OAI21X4)                             0.10      11.66 f
+  inst_CNN/u28738/Y (AOI21X4)                             0.17      11.83 r
+  inst_CNN/u28740/Y (OAI21X4)                             0.10      11.93 f
+  inst_CNN/u28742/Y (AOI21X4)                             0.20      12.13 r
+  inst_CNN/u28743/Y (NAND2X4)                             0.08      12.21 f
+  inst_CNN/u28744/Y (NAND2BX2)                            0.12      12.33 r
+  inst_CNN/u28758/Y (AOI31X2)                             0.24      12.57 f
+  inst_CNN/u28770/Y (AOI21XL)                            18.80      31.36 r
+  inst_CNN/U1716/Y (BUFX8)                                5.48      36.84 r
+  inst_CNN/U1717/Y (BUFX20)                               0.28      37.12 r
+  inst_CNN/U2816/Y (BUFX20)                               0.22      37.34 r
+  inst_CNN/buffer1/data_in_buffer_reg[251]/D (DFFNRXL)
+                                                          0.00      37.34 r
+  data arrival time                                                 37.34
+
+  clock clk (fall edge)                                   3.50       3.50
+  clock network delay (propagated)                        8.83      12.33
+  clock uncertainty                                      -0.50      11.83
+  inst_CNN/buffer1/data_in_buffer_reg[251]/CKN (DFFNRXL)
+                                                          0.00      11.83 f
+  library setup time                                      0.06      11.89
+  data required time                                                11.89
+  --------------------------------------------------------------------------
+  data required time                                                11.89
+  data arrival time                                                -37.34
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -25.45
+
+
+1
