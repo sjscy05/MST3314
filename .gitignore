@@ -27,6 +27,7 @@ code_ds/Design_sum/outputs/*.gdsii
 code_ds/Design_sum/outputs/*.def
 code_ds/Design_sum/outputs/cnn_chip.v
 code_ds/Design_sum/packages/
+code_ds/**/*.zip
 code_ds/Design_sum/misc/work/
 code_ds/Design_sum/misc/tmp_logs/
 
