@@ -1,0 +1,33 @@
+****************************************
+Report : area
+Design : cnn_top
+Version: O-2018.06-SP1
+Date   : Fri May 15 15:05:17 2026
+****************************************
+
+Library(s) Used:
+
+    slow (File: /home/student/Desktop/Workspace/SMIC18/db/slow.db)
+    S018V3EBCDSP_X36Y4D8_PR (File: /home/student/Desktop/Workspace/SMIC18/db/S018V3EBCDSP_X36Y4D8_PR.db)
+    S018V3EBCDSP_X8Y4D32_PR (File: /home/student/Desktop/Workspace/SMIC18/db/S018V3EBCDSP_X8Y4D32_PR.db)
+
+Number of ports:                          301
+Number of nets:                          2174
+Number of cells:                         1541
+Number of combinational cells:           1157
+Number of sequential cells:               379
+Number of macros/black boxes:               3
+Number of buf/inv:                        105
+Number of references:                      91
+
+Combinational area:             249144.037313
+Buf/Inv area:                    20204.553584
+Noncombinational area:          413900.628052
+Macro/Black Box area:           831631.648438
+Net Interconnect area:           36492.639582
+
+Total cell area:               1494676.313803
+Total area:                    1531168.953384
+
+# Command: report_area (icc_shell, post-route finishing stage)
+# Note: Total area includes Net Interconnect area; units per ICC/lib (typically um^2 for SMIC18 flow).

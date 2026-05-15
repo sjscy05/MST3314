@@ -1,0 +1,578 @@
+
+
+*******************************************************************************
+* Report  : Area                                                              *
+* Command : analyze_area > ../reports/area_report_clk_with_driving_v1p8.rpt   *
+* Design  : cnn_top                                                           *
+* Version : main_1229_2e0365ed.rel                                            *
+* Date    : 6:53 PM, 11-May-26                                                *
+*******************************************************************************
+*******************************************************************************
+* Legend :                                                                    *
+* (M): subdesign                                                              *
+* (B): black_box                                                              *
+* (C): combinational cell                                                     *
+* (S): sequential cell                                                        *
+*******************************************************************************
+
+
+=================================================================
+Design: cnn_top
+
+Instance type                           Instances     Instance(%)
+-----------------------------------------------------------------
+Combinational library cell instances:       18047           75.02
+    - Buffer instances:                      (103)         ( 0.43)
+    - Inverter instances:                    (762)         ( 3.17)
+    - Other instances:                     (17182)         (71.43)
+Sequential library cell instances:           6009           24.98
+-----------------------------------------------------------------
+Total instances:                            24056          100.00
+
+Total number of black_box instances:           33
+
+Instance type                       Instance Area         Area(%)
+-----------------------------------------------------------------
+Combinational library cell area:        377602.35           47.71
+    - Buffer cell area:                  (1370.48)         ( 0.17)
+    - Inverter cell area:                (5328.89)         ( 0.67)
+    - Other cell area:                 (370902.98)         (46.86)
+Sequential library cell area:           413890.65           52.29
+-----------------------------------------------------------------
+Total library cell area:                791493.00          100.00
+
+Net area:                               undefined
+
+Total area:                             791493.00
+=================================================================
+
+=================================================================
+ Library                                Instances     Instance(%)
+-----------------------------------------------------------------
+ slow                                       24047           99.96
+ SP018W_V1p8_max                                9            0.04
+=================================================================
+
+===============================================================================
+ Gate                   Type  Counts         Area        Area Sum  Library
+-------------------------------------------------------------------------------
+ AND2X1                  (C)       1        13.31           13.31  slow
+ AND2XL                  (C)    2415        13.31        32133.02  slow
+ AND3XL                  (C)     619        16.63        10295.21  slow
+ AND4XL                  (C)       8        19.96          159.67  slow
+ AOI211X1                (C)       4        16.63           66.53  slow
+ AOI211X2                (C)       1        29.94           29.94  slow
+ AOI211XL                (C)      16        16.63          266.11  slow
+ AOI21X1                 (C)       4        13.31           53.22  slow
+ AOI21XL                 (C)    2105        13.31        28008.29  slow
+ AOI222X1                (C)       1        26.61           26.61  slow
+ AOI22X1                 (C)      84        16.63         1397.09  slow
+ AOI22XL                 (C)      10        16.63          166.32  slow
+ AOI2BB1X1               (C)     152        16.63         2528.06  slow
+ AOI2BB1XL               (C)     388        16.63         6453.22  slow
+ AOI31X1                 (C)       4        16.63           66.53  slow
+ AOI31XL                 (C)      15        16.63          249.48  slow
+ AOI32X1                 (C)       1        23.28           23.28  slow
+ AOI32XL                 (C)       1        23.28           23.28  slow
+ AOI33XL                 (C)       1        26.61           26.61  slow
+ BUFX1                   (C)       2        13.31           26.61  slow
+ BUFX3                   (C)     100        13.31         1330.56  slow
+ CLKBUFX3                (C)       1        13.31           13.31  slow
+ CLKINVX4                (C)       5        13.31           66.53  slow
+ CLKINVX8                (C)      16        19.96          319.33  slow
+ DFFRHQX1                (S)       1        69.85           69.85  slow
+ DFFRHQX2                (S)       3        86.49          259.46  slow
+ DFFRHQXL                (S)    4150        69.85       289895.76  slow
+ DFFRX1                  (S)       6        76.51          459.04  slow
+ DFFRXL                  (S)     477        76.51        36493.94  slow
+ DFFSX1                  (S)      36        63.20         2275.26  slow
+ DFFSXL                  (S)    1336        63.20        84437.34  slow
+ INVX1                   (C)     716         6.65         4763.40  slow
+ INVX8                   (C)       1        19.96           19.96  slow
+ INVXL                   (C)      24         6.65          159.67  slow
+ MX2XL                   (C)      21        26.61          558.84  slow
+ MXI2X1                  (C)      45        23.28         1047.82  slow
+ MXI2XL                  (C)       4        23.28           93.14  slow
+ NAND2BX1                (C)     161        13.31         2142.20  slow
+ NAND2BXL                (C)     230        13.31         3060.29  slow
+ NAND2X1                 (C)      43         9.98          429.11  slow
+ NAND2XL                 (C)     398         9.98         3971.72  slow
+ NAND3BX1                (C)      45        16.63          748.44  slow
+ NAND3BXL                (C)      14        16.63          232.85  slow
+ NAND3X1                 (C)     447        13.31         5947.60  slow
+ NAND3XL                 (C)      80        13.31         1064.45  slow
+ NAND4BXL                (C)      38        19.96          758.42  slow
+ NAND4X1                 (C)       1        16.63           16.63  slow
+ NAND4XL                 (C)     230        16.63         3825.36  slow
+ NOR2BX1                 (C)     183        13.31         2434.92  slow
+ NOR2BXL                 (C)     835        13.31        11110.18  slow
+ NOR2X1                  (C)    1266         9.98        12633.67  slow
+ NOR2X2                  (C)       1        16.63           16.63  slow
+ NOR2XL                  (C)    2313         9.98        23081.89  slow
+ NOR3BX1                 (C)       5        19.96           99.79  slow
+ NOR3BXL                 (C)       4        19.96           79.83  slow
+ NOR3X1                  (C)      41        13.31          545.53  slow
+ NOR3XL                  (C)    2416        13.31        32146.33  slow
+ NOR4BBX1                (C)       1        26.61           26.61  slow
+ NOR4BBXL                (C)       1        26.61           26.61  slow
+ NOR4BX1                 (C)     389        19.96         7763.82  slow
+ NOR4BX4                 (C)       1        59.88           59.88  slow
+ NOR4BXL                 (C)      41        19.96          818.29  slow
+ NOR4X1                  (C)       2        19.96           39.92  slow
+ NOR4XL                  (C)      38        19.96          758.42  slow
+ OAI211X1                (C)       3        19.96           59.88  slow
+ OAI211XL                (C)       2        19.96           39.92  slow
+ OAI21XL                 (C)    1509        13.31        20078.15  slow
+ OAI221XL                (C)       3        23.28           69.85  slow
+ OAI22X1                 (C)     256        19.96         5109.35  slow
+ OAI22XL                 (C)       3        19.96           59.88  slow
+ OAI2BB1X1               (C)       9        16.63          149.69  slow
+ OAI2BB1XL               (C)      21        16.63          349.27  slow
+ OAI2BB2X1               (C)       1        23.28           23.28  slow
+ OAI31X1                 (C)      22        19.96          439.08  slow
+ OAI31XL                 (C)       6        19.96          119.75  slow
+ OAI32X1                 (C)      24        23.28          558.84  slow
+ OAI32XL                 (C)       2        23.28           46.57  slow
+ OR2XL                   (C)     173        13.31         2301.87  slow
+ OR3XL                   (C)       4        16.63           66.53  slow
+ OR4XL                   (C)       4        19.96           79.83  slow
+ PVDD1CANPW              (C)       1     15960.00        15960.00  SP018W_V1p8_max
+ PVSS1CANPW              (C)       8     15960.00       127680.00  SP018W_V1p8_max
+ XNOR2X1                 (C)       1        26.61           26.61  slow
+ XNOR2XL                 (C)       4        26.61          106.44  slow
+ XOR2X1                  (C)       1        26.61           26.61  slow
+ XOR2XL                  (C)       1        26.61           26.61  slow
+ S018V3EBCDSP_X8Y4D32_PR (B)       1         0.00            0.00
+ S018V3EBCDSP_X36Y4D8_PR (B)      32         0.00            0.00
+===============================================================================
+
+
+=================================================================
+Design: cnn_top
+Total number of library cell instances:                     24056
+Number of library cell instances under current level:        1492
+Number of subdesign instances under current level:              2
+Number of black_box instances under current level:              1
+
+Combinational library cell area under current level:     62373.13
+Sequential library cell area under current level:        27003.72
+Buffer cell area under current level:                       93.14
+Inverter cell area under current level:                    365.90
+Subdesign instance area:                                701657.11
+Net area:                                               undefined
+
+Total area:                                             791493.00
+
+-------------------------------------------------------------------------------
+ Gate                   Type  Counts         Area        Area Sum  Library
+-------------------------------------------------------------------------------
+ AND2X1                  (C)       1        13.31           13.31  slow
+ AND2XL                  (C)      87        13.31         1157.59  slow
+ AND3XL                  (C)      73        16.63         1214.14  slow
+ AND4XL                  (C)       7        19.96          139.71  slow
+ AOI211X2                (C)       1        29.94           29.94  slow
+ AOI211XL                (C)      11        16.63          182.95  slow
+ AOI21X1                 (C)       2        13.31           26.61  slow
+ AOI21XL                 (C)      95        13.31         1264.03  slow
+ AOI22XL                 (C)      10        16.63          166.32  slow
+ AOI2BB1X1               (C)       2        16.63           33.26  slow
+ AOI2BB1XL               (C)      45        16.63          748.44  slow
+ AOI31X1                 (C)       2        16.63           33.26  slow
+ AOI31XL                 (C)       8        16.63          133.06  slow
+ AOI32XL                 (C)       1        23.28           23.28  slow
+ AOI33XL                 (C)       1        26.61           26.61  slow
+ BUFX3                   (C)       7        13.31           93.14  slow
+ DFFRHQX1                (S)       1        69.85           69.85  slow
+ DFFRHQX2                (S)       3        86.49          259.46  slow
+ DFFRHQXL                (S)     283        69.85        19768.80  slow
+ DFFRX1                  (S)       4        76.51          306.03  slow
+ DFFRXL                  (S)      78        76.51         5967.56  slow
+ DFFSX1                  (S)       1        63.20           63.20  slow
+ DFFSXL                  (S)       9        63.20          568.81  slow
+ INVX1                   (C)      45         6.65          299.38  slow
+ INVXL                   (C)      10         6.65           66.53  slow
+ MX2XL                   (C)       3        26.61           79.83  slow
+ MXI2X1                  (C)       1        23.28           23.28  slow
+ MXI2XL                  (C)       3        23.28           69.85  slow
+ NAND2BXL                (C)      15        13.31          199.58  slow
+ NAND2X1                 (C)       2         9.98           19.96  slow
+ NAND2XL                 (C)      22         9.98          219.54  slow
+ NAND3BXL                (C)       4        16.63           66.53  slow
+ NAND3X1                 (C)       5        13.31           66.53  slow
+ NAND3XL                 (C)      38        13.31          505.61  slow
+ NAND4BXL                (C)       1        19.96           19.96  slow
+ NAND4X1                 (C)       1        16.63           16.63  slow
+ NAND4XL                 (C)       5        16.63           83.16  slow
+ NOR2BX1                 (C)       2        13.31           26.61  slow
+ NOR2BXL                 (C)      50        13.31          665.28  slow
+ NOR2X1                  (C)       5         9.98           49.90  slow
+ NOR2X2                  (C)       1        16.63           16.63  slow
+ NOR2XL                  (C)     202         9.98         2015.80  slow
+ NOR3BXL                 (C)       4        19.96           79.83  slow
+ NOR3X1                  (C)       2        13.31           26.61  slow
+ NOR3XL                  (C)     165        13.31         2195.42  slow
+ NOR4BBX1                (C)       1        26.61           26.61  slow
+ NOR4BBXL                (C)       1        26.61           26.61  slow
+ NOR4BX1                 (C)       1        19.96           19.96  slow
+ NOR4BX4                 (C)       1        59.88           59.88  slow
+ NOR4BXL                 (C)      39        19.96          778.38  slow
+ NOR4XL                  (C)       8        19.96          159.67  slow
+ OAI211XL                (C)       1        19.96           19.96  slow
+ OAI21XL                 (C)      59        13.31          785.03  slow
+ OAI221XL                (C)       3        23.28           69.85  slow
+ OAI2BB1XL               (C)       5        16.63           83.16  slow
+ OAI2BB2X1               (C)       1        23.28           23.28  slow
+ OAI31X1                 (C)       2        19.96           39.92  slow
+ OAI31XL                 (C)       3        19.96           59.88  slow
+ OAI32X1                 (C)       1        23.28           23.28  slow
+ OAI32XL                 (C)       1        23.28           23.28  slow
+ OR2XL                   (C)      36        13.31          479.00  slow
+ OR3XL                   (C)       3        16.63           49.90  slow
+ OR4XL                   (C)       1        19.96           19.96  slow
+ PVSS1CANPW              (C)       3     15960.00        47880.00  SP018W_V1p8_max
+ XNOR2XL                 (C)       4        26.61          106.44  slow
+ conv1_layer             (M)       1    600847.44       600847.44  __moduleLib__
+ depthwise_layer         (M)       1    100809.68       100809.68  __moduleLib__
+ S018V3EBCDSP_X8Y4D32_PR (B)       1         0.00            0.00
+===============================================================================
+
+
+=================================================================
+Design: depthwise_layer
+Total number of library cell instances:                      1963
+Number of library cell instances under current level:         582
+Number of subdesign instances under current level:              1
+Number of black_box instances under current level:             32
+
+Combinational library cell area under current level:     38945.36
+Sequential library cell area under current level:         1570.06
+Buffer cell area under current level:                      106.44
+Inverter cell area under current level:                    119.75
+Subdesign instance area:                                 60068.06
+Net area:                                               undefined
+
+Total area:                                             100809.68
+
+-------------------------------------------------------------------------------
+ Gate                   Type  Counts         Area        Area Sum  Library
+-------------------------------------------------------------------------------
+ AND2XL                  (C)     268        13.31         3565.90  slow
+ AND3XL                  (C)       1        16.63           16.63  slow
+ AND4XL                  (C)       1        19.96           19.96  slow
+ AOI211XL                (C)       4        16.63           66.53  slow
+ AOI21X1                 (C)       1        13.31           13.31  slow
+ AOI21XL                 (C)       1        13.31           13.31  slow
+ AOI222X1                (C)       1        26.61           26.61  slow
+ AOI2BB1XL               (C)       4        16.63           66.53  slow
+ AOI31XL                 (C)       1        16.63           16.63  slow
+ BUFX3                   (C)       8        13.31          106.44  slow
+ DFFRHQXL                (S)      13        69.85          908.11  slow
+ DFFRX1                  (S)       1        76.51           76.51  slow
+ DFFRXL                  (S)       6        76.51          459.04  slow
+ DFFSX1                  (S)       2        63.20          126.40  slow
+ INVX1                   (C)       5         6.65           33.26  slow
+ INVXL                   (C)      13         6.65           86.49  slow
+ MXI2XL                  (C)       1        23.28           23.28  slow
+ NAND2BX1                (C)       1        13.31           13.31  slow
+ NAND2BXL                (C)       4        13.31           53.22  slow
+ NAND2XL                 (C)      49         9.98          488.98  slow
+ NAND3BX1                (C)       1        16.63           16.63  slow
+ NAND3BXL                (C)       2        16.63           33.26  slow
+ NAND3XL                 (C)       3        13.31           39.92  slow
+ NOR2BXL                 (C)     104        13.31         1383.78  slow
+ NOR2X1                  (C)       1         9.98            9.98  slow
+ NOR2XL                  (C)      13         9.98          129.73  slow
+ NOR3X1                  (C)       1        13.31           13.31  slow
+ NOR3XL                  (C)       5        13.31           66.53  slow
+ NOR4BX1                 (C)       1        19.96           19.96  slow
+ NOR4BXL                 (C)       1        19.96           19.96  slow
+ OAI211XL                (C)       1        19.96           19.96  slow
+ OAI21XL                 (C)       4        13.31           53.22  slow
+ OAI22XL                 (C)       3        19.96           59.88  slow
+ OAI2BB1XL               (C)       2        16.63           33.26  slow
+ OAI31XL                 (C)       3        19.96           59.88  slow
+ OAI32XL                 (C)       1        23.28           23.28  slow
+ OR2XL                   (C)      48        13.31          638.67  slow
+ OR4XL                   (C)       1        19.96           19.96  slow
+ PVSS1CANPW              (C)       2     15960.00        31920.00  SP018W_V1p8_max
+ pe_array_dw             (M)       1     60068.06        60068.06  __moduleLib__
+ S018V3EBCDSP_X36Y4D8_PR (B)      32         0.00            0.00
+===============================================================================
+
+
+=================================================================
+Design: pe_array_dw
+Total number of library cell instances:                      1381
+Number of library cell instances under current level:        1381
+Number of subdesign instances under current level:              0
+
+Combinational library cell area under current level:     27249.80
+Sequential library cell area under current level:        31873.57
+Buffer cell area under current level:                      572.14
+Inverter cell area under current level:                    372.56
+Subdesign instance area:                                     0.00
+Net area:                                               undefined
+
+Total area:                                              60068.06
+
+-------------------------------------------------------------------------------
+ Gate                   Type  Counts         Area        Area Sum  Library
+-------------------------------------------------------------------------------
+ AND2XL                  (C)      32        13.31          425.78  slow
+ AND3XL                  (C)      32        16.63          532.22  slow
+ AOI21XL                 (C)      92        13.31         1224.12  slow
+ AOI22X1                 (C)      14        16.63          232.85  slow
+ AOI2BB1X1               (C)      62        16.63         1031.18  slow
+ AOI31XL                 (C)       4        16.63           66.53  slow
+ BUFX1                   (C)       2        13.31           26.61  slow
+ BUFX3                   (C)      40        13.31          532.22  slow
+ CLKBUFX3                (C)       1        13.31           13.31  slow
+ CLKINVX4                (C)       1        13.31           13.31  slow
+ DFFRHQXL                (S)     371        69.85        25915.98  slow
+ DFFRXL                  (S)      25        76.51         1912.68  slow
+ DFFSXL                  (S)      64        63.20         4044.90  slow
+ INVX1                   (C)      51         6.65          339.29  slow
+ INVX8                   (C)       1        19.96           19.96  slow
+ MX2XL                   (C)      18        26.61          479.00  slow
+ NAND2BXL                (C)       5        13.31           66.53  slow
+ NAND2X1                 (C)       2         9.98           19.96  slow
+ NAND2XL                 (C)       5         9.98           49.90  slow
+ NAND3BX1                (C)       8        16.63          133.06  slow
+ NAND3BXL                (C)       7        16.63          116.42  slow
+ NAND3XL                 (C)      35        13.31          465.70  slow
+ NOR2BX1                 (C)     181        13.31         2408.31  slow
+ NOR2BXL                 (C)      14        13.31          186.28  slow
+ NOR2X1                  (C)      76         9.98          758.42  slow
+ NOR2XL                  (C)      45         9.98          449.06  slow
+ NOR3BX1                 (C)       5        19.96           99.79  slow
+ NOR3XL                  (C)     106        13.31         1410.39  slow
+ OAI21XL                 (C)      64        13.31          851.56  slow
+ OAI2BB1X1               (C)       7        16.63          116.42  slow
+ OAI2BB1XL               (C)      10        16.63          166.32  slow
+ PVSS1CANPW              (C)       1     15960.00        15960.00  SP018W_V1p8_max
+===============================================================================
+
+
+=================================================================
+Design: conv1_layer
+Total number of library cell instances:                     20601
+Number of library cell instances under current level:          88
+Number of subdesign instances under current level:              3
+
+Combinational library cell area under current level:     48694.97
+Sequential library cell area under current level:         1466.94
+Buffer cell area under current level:                       13.31
+Inverter cell area under current level:                     26.61
+Subdesign instance area:                                550645.61
+Net area:                                               undefined
+
+Total area:                                             600847.44
+
+-------------------------------------------------------------------------------
+ Gate                   Type  Counts         Area        Area Sum  Library
+-------------------------------------------------------------------------------
+ AND2XL                  (C)       1        13.31           13.31  slow
+ AND3XL                  (C)       1        16.63           16.63  slow
+ AOI211XL                (C)       1        16.63           16.63  slow
+ AOI21XL                 (C)       9        13.31          119.75  slow
+ AOI2BB1XL               (C)       3        16.63           49.90  slow
+ BUFX3                   (C)       1        13.31           13.31  slow
+ DFFRHQXL                (S)      15        69.85         1047.82  slow
+ DFFRX1                  (S)       1        76.51           76.51  slow
+ DFFRXL                  (S)       2        76.51          153.01  slow
+ DFFSX1                  (S)       1        63.20           63.20  slow
+ DFFSXL                  (S)       2        63.20          126.40  slow
+ INVX1                   (C)       3         6.65           19.96  slow
+ INVXL                   (C)       1         6.65            6.65  slow
+ NAND2BX1                (C)       1        13.31           13.31  slow
+ NAND2X1                 (C)       1         9.98            9.98  slow
+ NAND2XL                 (C)      10         9.98           99.79  slow
+ NAND3BX1                (C)       1        16.63           16.63  slow
+ NAND3BXL                (C)       1        16.63           16.63  slow
+ NAND3XL                 (C)       3        13.31           39.92  slow
+ NAND4XL                 (C)       1        16.63           16.63  slow
+ NOR2BXL                 (C)       7        13.31           93.14  slow
+ NOR2XL                  (C)       1         9.98            9.98  slow
+ NOR3XL                  (C)       4        13.31           53.22  slow
+ NOR4BXL                 (C)       1        19.96           19.96  slow
+ OAI211X1                (C)       1        19.96           19.96  slow
+ OAI21XL                 (C)       7        13.31           93.14  slow
+ OAI2BB1XL               (C)       2        16.63           33.26  slow
+ OR3XL                   (C)       1        16.63           16.63  slow
+ OR4XL                   (C)       1        19.96           19.96  slow
+ PVDD1CANPW              (C)       1     15960.00        15960.00  SP018W_V1p8_max
+ PVSS1CANPW              (C)       2     15960.00        31920.00  SP018W_V1p8_max
+ XOR2XL                  (C)       1        26.61           26.61  slow
+ output_write_ctrl       (M)       1      3758.83         3758.83  __moduleLib__
+ pe_array_1              (M)       1    273436.74       273436.74  __moduleLib__
+ pe_array_2              (M)       1    273450.04       273450.04  __moduleLib__
+===============================================================================
+
+
+=================================================================
+Design: output_write_ctrl
+Total number of library cell instances:                       201
+Number of library cell instances under current level:         201
+Number of subdesign instances under current level:              0
+
+Combinational library cell area under current level:      3249.89
+Sequential library cell area under current level:          482.33
+Buffer cell area under current level:                       13.31
+Inverter cell area under current level:                     13.31
+Subdesign instance area:                                     0.00
+Net area:                                               undefined
+
+Total area:                                               3758.83
+
+-------------------------------------------------------------------------------
+ Gate                   Type  Counts         Area        Area Sum  Library
+-------------------------------------------------------------------------------
+ AND2XL                  (C)       1        13.31           13.31  slow
+ AOI21X1                 (C)       1        13.31           13.31  slow
+ AOI31XL                 (C)       2        16.63           33.26  slow
+ AOI32X1                 (C)       1        23.28           23.28  slow
+ BUFX3                   (C)       1        13.31           13.31  slow
+ DFFRHQXL                (S)       2        69.85          139.71  slow
+ DFFRXL                  (S)       2        76.51          153.01  slow
+ DFFSXL                  (S)       3        63.20          189.60  slow
+ INVX1                   (C)       2         6.65           13.31  slow
+ NAND2BX1                (C)       1        13.31           13.31  slow
+ NAND2X1                 (C)       2         9.98           19.96  slow
+ NAND2XL                 (C)       1         9.98            9.98  slow
+ NAND3X1                 (C)       2        13.31           26.61  slow
+ NAND3XL                 (C)       1        13.31           13.31  slow
+ NAND4XL                 (C)     135        16.63         2245.32  slow
+ NOR2X1                  (C)       2         9.98           19.96  slow
+ NOR2XL                  (C)       1         9.98            9.98  slow
+ NOR3X1                  (C)       1        13.31           13.31  slow
+ NOR3XL                  (C)       1        13.31           13.31  slow
+ NOR4BX1                 (C)       1        19.96           19.96  slow
+ NOR4X1                  (C)       2        19.96           39.92  slow
+ NOR4XL                  (C)      30        19.96          598.75  slow
+ OAI21XL                 (C)       1        13.31           13.31  slow
+ OAI32X1                 (C)       1        23.28           23.28  slow
+ OR2XL                   (C)       1        13.31           13.31  slow
+ OR4XL                   (C)       1        19.96           19.96  slow
+ XNOR2X1                 (C)       1        26.61           26.61  slow
+ XOR2X1                  (C)       1        26.61           26.61  slow
+===============================================================================
+
+
+=================================================================
+Design: pe_array_2
+Total number of library cell instances:                     10156
+Number of library cell instances under current level:       10156
+Number of subdesign instances under current level:              0
+
+Combinational library cell area under current level:     95194.92
+Sequential library cell area under current level:       175747.02
+Buffer cell area under current level:                      292.72
+Inverter cell area under current level:                   2215.38
+Subdesign instance area:                                     0.00
+Net area:                                               undefined
+
+Total area:                                             273450.04
+
+-------------------------------------------------------------------------------
+ Gate                   Type  Counts         Area        Area Sum  Library
+-------------------------------------------------------------------------------
+ AND2XL                  (C)    1013        13.31        13478.57  slow
+ AND3XL                  (C)     256        16.63         4257.79  slow
+ AOI211X1                (C)       2        16.63           33.26  slow
+ AOI21XL                 (C)     954        13.31        12693.54  slow
+ AOI22X1                 (C)      35        16.63          582.12  slow
+ AOI2BB1X1               (C)      44        16.63          731.81  slow
+ AOI2BB1XL               (C)     168        16.63         2794.18  slow
+ AOI31X1                 (C)       1        16.63           16.63  slow
+ BUFX3                   (C)      22        13.31          292.72  slow
+ CLKINVX4                (C)       2        13.31           26.61  slow
+ CLKINVX8                (C)       8        19.96          159.67  slow
+ DFFRHQXL                (S)    1733        69.85       121057.68  slow
+ DFFRXL                  (S)     182        76.51        13924.31  slow
+ DFFSX1                  (S)      16        63.20         1011.23  slow
+ DFFSXL                  (S)     629        63.20        39753.81  slow
+ INVX1                   (C)     305         6.65         2029.10  slow
+ MXI2X1                  (C)      22        23.28          512.27  slow
+ NAND2BX1                (C)      79        13.31         1051.14  slow
+ NAND2BXL                (C)     103        13.31         1370.48  slow
+ NAND2X1                 (C)      18         9.98          179.63  slow
+ NAND2XL                 (C)     155         9.98         1546.78  slow
+ NAND3BX1                (C)      18        16.63          299.38  slow
+ NAND3X1                 (C)     220        13.31         2927.23  slow
+ NAND4BXL                (C)      19        19.96          379.21  slow
+ NAND4XL                 (C)      44        16.63          731.81  slow
+ NOR2BXL                 (C)     330        13.31         4390.85  slow
+ NOR2X1                  (C)     591         9.98         5897.71  slow
+ NOR2XL                  (C)    1025         9.98        10228.68  slow
+ NOR3X1                  (C)      19        13.31          252.81  slow
+ NOR3XL                  (C)    1067        13.31        14197.08  slow
+ NOR4BX1                 (C)     193        19.96         3851.97  slow
+ OAI211X1                (C)       1        19.96           19.96  slow
+ OAI21XL                 (C)     687        13.31         9140.95  slow
+ OAI22X1                 (C)     128        19.96         2554.68  slow
+ OAI2BB1X1               (C)       1        16.63           16.63  slow
+ OAI2BB1XL               (C)       1        16.63           16.63  slow
+ OAI31X1                 (C)      10        19.96          199.58  slow
+ OAI32X1                 (C)      11        23.28          256.13  slow
+ OR2XL                   (C)      44        13.31          585.45  slow
+===============================================================================
+
+
+=================================================================
+Design: pe_array_1
+Total number of library cell instances:                     10156
+Number of library cell instances under current level:       10156
+Number of subdesign instances under current level:              0
+
+Combinational library cell area under current level:     95194.92
+Sequential library cell area under current level:       175747.02
+Buffer cell area under current level:                      279.42
+Inverter cell area under current level:                   2215.38
+Subdesign instance area:                                     0.00
+Net area:                                               undefined
+
+Total area:                                             273436.74
+
+-------------------------------------------------------------------------------
+ Gate                   Type  Counts         Area        Area Sum  Library
+-------------------------------------------------------------------------------
+ AND2XL                  (C)    1013        13.31        13478.57  slow
+ AND3XL                  (C)     256        16.63         4257.79  slow
+ AOI211X1                (C)       2        16.63           33.26  slow
+ AOI21XL                 (C)     954        13.31        12693.54  slow
+ AOI22X1                 (C)      35        16.63          582.12  slow
+ AOI2BB1X1               (C)      44        16.63          731.81  slow
+ AOI2BB1XL               (C)     168        16.63         2794.18  slow
+ AOI31X1                 (C)       1        16.63           16.63  slow
+ BUFX3                   (C)      21        13.31          279.42  slow
+ CLKINVX4                (C)       2        13.31           26.61  slow
+ CLKINVX8                (C)       8        19.96          159.67  slow
+ DFFRHQXL                (S)    1733        69.85       121057.68  slow
+ DFFRXL                  (S)     182        76.51        13924.31  slow
+ DFFSX1                  (S)      16        63.20         1011.23  slow
+ DFFSXL                  (S)     629        63.20        39753.81  slow
+ INVX1                   (C)     305         6.65         2029.10  slow
+ MXI2X1                  (C)      22        23.28          512.27  slow
+ NAND2BX1                (C)      79        13.31         1051.14  slow
+ NAND2BXL                (C)     103        13.31         1370.48  slow
+ NAND2X1                 (C)      18         9.98          179.63  slow
+ NAND2XL                 (C)     156         9.98         1556.76  slow
+ NAND3BX1                (C)      17        16.63          282.74  slow
+ NAND3X1                 (C)     220        13.31         2927.23  slow
+ NAND4BXL                (C)      18        19.96          359.25  slow
+ NAND4XL                 (C)      45        16.63          748.44  slow
+ NOR2BXL                 (C)     330        13.31         4390.85  slow
+ NOR2X1                  (C)     591         9.98         5897.71  slow
+ NOR2XL                  (C)    1026         9.98        10238.66  slow
+ NOR3X1                  (C)      18        13.31          239.50  slow
+ NOR3XL                  (C)    1068        13.31        14210.38  slow
+ NOR4BX1                 (C)     193        19.96         3851.97  slow
+ OAI211X1                (C)       1        19.96           19.96  slow
+ OAI21XL                 (C)     687        13.31         9140.95  slow
+ OAI22X1                 (C)     128        19.96         2554.68  slow
+ OAI2BB1X1               (C)       1        16.63           16.63  slow
+ OAI2BB1XL               (C)       1        16.63           16.63  slow
+ OAI31X1                 (C)      10        19.96          199.58  slow
+ OAI32X1                 (C)      11        23.28          256.13  slow
+ OR2XL                   (C)      44        13.31          585.45  slow
+===============================================================================

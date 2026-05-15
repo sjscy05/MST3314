@@ -1,0 +1,558 @@
+Information: linking reference library : /home/student/Desktop/Workspace/SMIC18/mw_lib/smic18_5ml. (PSYN-878)
+Information: linking reference library : /home/student/Desktop/Workspace/SMIC18/mw_lib/SP018W_V1p5_5MT. (PSYN-878)
+Information: linking reference library : /home/student/Desktop/Workspace/SMIC18/mw_lib/S018V3EBCDSP_X36Y4D8_PR. (PSYN-878)
+Information: linking reference library : /home/student/Desktop/Workspace/SMIC18/mw_lib/S018V3EBCDSP_X8Y4D32_PR. (PSYN-878)
+Information: linking reference library : /home/student/Desktop/Workspace/SMIC18/mw_lib/S018V3EBCDSP_X72Y4D8_PR. (PSYN-878)
+Information: linking reference library : /home/student/Desktop/Workspace/SMIC18/mw_lib/S018V3EBCDSP_X144Y4D8_PR. (PSYN-878)
+Information: linking reference library : /home/student/Desktop/Workspace/SMIC18/mw_lib/S018V3EBCDSP_X288Y4D8_PR. (PSYN-878)
+Information: linking reference library : /home/student/Desktop/Workspace/SMIC18/mw_lib/S018V3EBCDSP_X640Y4D8_PR. (PSYN-878)
+Warning: Could not find a valid driver for the hierarchical Ground net 'VSS'. (MWDC-285)
+Warning: Could not find a valid driver for the hierarchical Power net 'VDD'. (MWDC-285)
+Information: Loading local_link_library attribute {slow.db, S018V3EBCDSP_X36Y4D8_PR.db, S018V3EBCDSP_X8Y4D32_PR.db, S018V3EBCDSP_X72Y4D8_PR.db, S018V3EBCDSP_X144Y4D8_PR.db, S018V3EBCDSP_X288Y4D8_PR.db, S018V3EBCDSP_X640Y4D8_PR.db}. (MWDC-290)
+
+  Linking design 'cnn_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (7 designs)               cnn_top.CEL, etc
+  slow (library)              /home/student/Desktop/Workspace/SMIC18/db/slow.db
+  S018V3EBCDSP_X36Y4D8_PR (library)
+                              /home/student/Desktop/Workspace/SMIC18/db/S018V3EBCDSP_X36Y4D8_PR.db
+  S018V3EBCDSP_X8Y4D32_PR (library)
+                              /home/student/Desktop/Workspace/SMIC18/db/S018V3EBCDSP_X8Y4D32_PR.db
+  S018V3EBCDSP_X72Y4D8_PR (library)
+                              /home/student/Desktop/Workspace/SMIC18/db/S018V3EBCDSP_X72Y4D8_PR.db
+  S018V3EBCDSP_X144Y4D8_PR (library)
+                              /home/student/Desktop/Workspace/SMIC18/db/S018V3EBCDSP_X144Y4D8_PR.db
+  S018V3EBCDSP_X288Y4D8_PR (library)
+                              /home/student/Desktop/Workspace/SMIC18/db/S018V3EBCDSP_X288Y4D8_PR.db
+  S018V3EBCDSP_X640Y4D8_PR (library)
+                              /home/student/Desktop/Workspace/SMIC18/db/S018V3EBCDSP_X640Y4D8_PR.db
+  SP018W_V1p5_max (library)   /home/student/Desktop/Workspace/SMIC18/db/SP018W_V1p5_max.db
+
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n400' (0x3fb01) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[368]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n399' (0x3fb12) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[384]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n398' (0x3fb23) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[400]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n397' (0x3fb34) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[416]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n396' (0x3fb45) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[432]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n395' (0x3fb56) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[448]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n394' (0x3fb67) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[464]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n393' (0x3fb78) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[480]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n392' (0x3fb89) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[496]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n408' (0x3f30c) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[240]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n407' (0x3f31d) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[256]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n406' (0x3f32e) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[272]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n405' (0x3f33f) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[288]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n404' (0x3f350) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[304]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n403' (0x3f361) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[320]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n402' (0x3f372) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[336]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n401' (0x3f383) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[352]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n417' (0x3ee06) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[96]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n416' (0x3ee17) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[112]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n415' (0x3ee28) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[128]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n414' (0x3ee39) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[144]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n413' (0x3ee4a) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[160]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n412' (0x3ee5b) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[176]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n411' (0x3ee6c) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[192]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n410' (0x3ee7d) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[208]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n409' (0x3ee8e) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[224]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n423' (0x3e833) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[0]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n422' (0x3e844) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[16]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n421' (0x3e855) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[32]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n420' (0x3e866) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[48]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n419' (0x3e877) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[64]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n418' (0x3e888) has a hierarchical load pin 'u_conv1_layer/u_pe_array_b/bias_data_bus[80]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n260' (0x1c83f) has a hierarchical load pin 'u_conv1_layer/ifmap_wr_en_bus[0]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n259' (0x1c84c) has a hierarchical load pin 'u_conv1_layer/ifmap_base_addr[3]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n258' (0x1c84e) has a hierarchical load pin 'u_conv1_layer/ifmap_base_addr[4]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n257' (0x1c850) has a hierarchical load pin 'u_conv1_layer/ifmap_base_addr[5]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n256' (0x1c852) has a hierarchical load pin 'u_conv1_layer/ifmap_base_addr[6]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n255' (0x1c854) has a hierarchical load pin 'u_conv1_layer/ifmap_base_addr[7]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED' (0x8923) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/quant_n[0]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n16' (0x8204) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[368]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n15' (0x8215) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[384]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n14' (0x8226) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[400]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n13' (0x8237) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[416]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n12' (0x8248) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[432]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n11' (0x8259) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[448]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n10' (0x826a) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[464]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n9' (0x827b) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[480]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n8' (0x828c) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[496]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n24' (0x7c0f) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[240]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n23' (0x7c20) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[256]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n22' (0x7c31) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[272]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n21' (0x7c42) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[288]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n20' (0x7c53) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[304]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n19' (0x7c64) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[320]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n18' (0x7c75) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[336]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n17' (0x7c86) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[352]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n33' (0x7709) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[96]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n32' (0x771a) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[112]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n31' (0x772b) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[128]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n30' (0x773c) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[144]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n29' (0x774d) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[160]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n28' (0x775e) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[176]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n27' (0x776f) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[192]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n26' (0x7780) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[208]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n25' (0x7791) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[224]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n39' (0x7036) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[0]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n38' (0x7047) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[16]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n37' (0x7058) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[32]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n36' (0x7069) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[48]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n35' (0x707a) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[64]' but no driver. It will now be driven by logic zero. (MWDC-229)
+Warning: The non-constant Milkyway net 'IDS_UNCONNECTED_n34' (0x708b) has a hierarchical load pin 'u_depthwise_layer/u_pe_array/bias_data_bus[80]' but no driver. It will now be driven by logic zero. (MWDC-229)
+# GUI Debug: Building dc from empty. -- Time: 852ms
+Information: The design has horizontal rows, and Y-symmetry has been used for sites. (MWDC-217)
+Derived Core Area : (0 240000) (3095675 2656770) is different from CEL Core Area (240000 240000) (1995600 1993920).
+Floorplan loading succeeded.
+
+  Loading design 'cnn_top'
+
+
+Warning: Port 'input_data_wide[7]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[6]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[5]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[4]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[3]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[2]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[1]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[0]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[15]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[14]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[13]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[12]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[11]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[10]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[9]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[8]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[23]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[22]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[21]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[20]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[19]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[18]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[17]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[16]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[31]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[30]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[29]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[28]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[27]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[26]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[25]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[24]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[39]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[38]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[37]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[36]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[35]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[34]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[33]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[32]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[47]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[46]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[45]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[44]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[43]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[42]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[41]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[40]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[55]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[54]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[53]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[52]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[51]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[50]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[49]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[48]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[63]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[62]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[61]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[60]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[59]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[58]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[57]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[56]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[71]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[70]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[69]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[68]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[67]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[66]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[65]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[64]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[79]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[78]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[77]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[76]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[75]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[74]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[73]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[72]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[87]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[86]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[85]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[84]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[83]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[82]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[81]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[80]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[95]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[94]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[93]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[92]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[91]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[90]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[89]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[88]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[103]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[102]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[101]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[100]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[99]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[98]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[97]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[96]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[111]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[110]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[109]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[108]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[107]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[106]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[105]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[104]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[119]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[118]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[117]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[116]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[115]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[114]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[113]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[112]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[127]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[126]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[125]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[124]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[123]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[122]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[121]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[120]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[135]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[134]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[133]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[132]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[131]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[130]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[129]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[128]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[143]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[142]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[141]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[140]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[139]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[138]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[137]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[136]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[151]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[150]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[149]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[148]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[147]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[146]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[145]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[144]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[159]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[158]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[157]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[156]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[155]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[154]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[153]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[152]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[167]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[166]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[165]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[164]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[163]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[162]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[161]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[160]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[175]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[174]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[173]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[172]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[171]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[170]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[169]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[168]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[183]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[182]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[181]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[180]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[179]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[178]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[177]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[176]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[191]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[190]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[189]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[188]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[187]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[186]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[185]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[184]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[199]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[198]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[197]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[196]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[195]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[194]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[193]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[192]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[207]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[206]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[205]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[204]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[203]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[202]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[201]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[200]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[215]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[214]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[213]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[212]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[211]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[210]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[209]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[208]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[223]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[222]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[221]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[220]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[219]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[218]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[217]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[216]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[231]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[230]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[229]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[228]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[227]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[226]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[225]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[224]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[239]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[238]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[237]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[236]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[235]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[234]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[233]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[232]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[247]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[246]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[245]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[244]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[243]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[242]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[241]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[240]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[255]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[254]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[253]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[252]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[251]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[250]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[249]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+Warning: Port 'input_data_wide[248]' cannot inherit its location, because the port does not connect with any leaf cell pins. Please check the floorplan. (PSYN-1042)
+
+
+Information: Library Manufacturing Grid(GridResolution) : 5
+Information: Time Unit from Milkyway design library: 'ns' 
+Information: Design Library and main library timing units are matched - 1.000 ns. 
+Information: Resistance Unit from Milkyway design library: 'kohm' 
+Information: Design Library and main library resistance units are matched - 1.000 kohm. 
+Information: Capacitance Unit from Milkyway design library: 'pf' 
+Information: Design Library and main library capacitance units are matched - 1.000 pf. 
+24286/24705 nets are routed
+Warning: Inconsistent library data found for layer POLY1. (RCEX-018)
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is global route TLU+. (RCEX-015)
+Information: Start mixed mode parasitic extraction. (RCEX-023)
+Information: Start rc extraction...
+Memory usage for extraction task 321 Mbytes -- main task 626 Mbytes.
+Warning: Net 'clk' is exceeding threshold (over 1000 pins) and will be skipped. (RCEX-020)
+Information: Parasitic source is LPE. (RCEX-040)
+Information: Parasitic mode is RealRVirtualC. (RCEX-041)
+Information: Using virtual shield extraction. (RCEX-081)
+Information: Extraction mode is MIN_MAX. (RCEX-042)
+Information: Extraction derate is 0/25/125. (RCEX-043)
+Information: Coupling capacitances are lumped to ground. (RCEX-044)
+Information: Start back annotation for parasitic extraction. (RCEX-023)
+Information: End back annotation for parasitic extraction. (RCEX-023)
+Information: Start timing update for parasitic extraction. (RCEX-023)
+Warning: Design 'cnn_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Information: End timing update for parasitic extraction. (RCEX-023)
+Information: End parasitic extraction. (RCEX-023)
+Information: Start rc update...
+****************************************************************
+Information: TLUPlus based RC computation is enabled. (RCEX-141)
+****************************************************************
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is TLU+. (RCEX-015)
+Information: Library Derived Cap for layer METAL1 : 0.00022 0.0002 (RCEX-011)
+Information: Library Derived Res for layer METAL1 : 0.00044 0.00024 (RCEX-011)
+Information: Library Derived Cap for layer METAL2 : 0.00021 0.00019 (RCEX-011)
+Information: Library Derived Res for layer METAL2 : 0.00036 0.0002 (RCEX-011)
+Information: Library Derived Cap for layer METAL3 : 0.00025 0.00023 (RCEX-011)
+Information: Library Derived Res for layer METAL3 : 0.00036 0.0002 (RCEX-011)
+Information: Library Derived Cap for layer METAL4 : 0.00021 0.00019 (RCEX-011)
+Information: Library Derived Res for layer METAL4 : 0.00036 0.0002 (RCEX-011)
+Information: Library Derived Cap for layer METAL5 : 0.00028 0.00026 (RCEX-011)
+Information: Library Derived Res for layer METAL5 : 0.0001 6.1e-05 (RCEX-011)
+Information: Library Derived Horizontal Cap : 0.00025 0.00023 (RCEX-011)
+Information: Library Derived Horizontal Res : 0.0003 0.00017 (RCEX-011)
+Information: Library Derived Vertical Cap : 0.00021 0.00019 (RCEX-011)
+Information: Library Derived Vertical Res : 0.00036 0.0002 (RCEX-011)
+Information: Using derived R and C coefficients. (RCEX-008)
+Information: Using region-based R and C coefficients. (RCEX-013)
+Information: Library Derived Via Res : 0.0095 0.001 (RCEX-011)
+Information: End rc update.
+Information: The mixed mode parasitic extraction has been performed. (RCEX-202)
+Information: Updating graph... (UID-83)
+Warning: Design 'cnn_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Information: Updating design information... (UID-85)
+Warning: Design 'cnn_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Warning: Clock network timing may not be up-to-date since only 0.000000 percentage of clock nets are routed. (TIM-233)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : cnn_top
+Version: O-2018.06-SP1
+Date   : Mon May 11 16:44:17 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: slow   Library: slow
+	Parasitic source    : LPE
+	Parasitic mode      : RealRVirtualC
+	Extraction mode     : MIN_MAX
+	Extraction derating : 0/25/125
+
+Information: Percent of Arnoldi-based delays =  0.00%
+
+  Startpoint: output_ready
+              (input port clocked by clk)
+  Endpoint: _u_output_interface_u_fifo_sram
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: INPUTS
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    2.00       2.00 r
+  output_ready (in)                                       0.00       2.00 r
+  u2813/Y (OAI21XL)                                       0.49 *     2.49 f
+  u3380/Y (INVXL)                                         0.45 *     2.95 r
+  u2822/Y (NAND2XL)                                       0.22 *     3.17 f
+  u2824/Y (OAI21XL)                                       1.09 *     4.25 r
+  _u_output_interface_u_fifo_sram/A[0] (S018V3EBCDSP_X8Y4D32_PR)
+                                                          0.01 *     4.26 r
+  data arrival time                                                  4.26
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock reconvergence pessimism                           0.00      10.00
+  clock uncertainty                                      -0.20       9.80
+  _u_output_interface_u_fifo_sram/CLK (S018V3EBCDSP_X8Y4D32_PR)
+                                                          0.00       9.80 r
+  library setup time                                     -0.69       9.11
+  data required time                                                 9.11
+  --------------------------------------------------------------------------
+  data required time                                                 9.11
+  data arrival time                                                 -4.26
+  --------------------------------------------------------------------------
+  slack (MET)                                                        4.84
+
+
+  Startpoint: _u_input_distributor_state_reg_0
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: input_ready
+            (output port clocked by clk)
+  Path Group: OUTPUTS
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  _u_input_distributor_state_reg_0/CK (DFFRHQXL)          0.00 #     0.00 r
+  _u_input_distributor_state_reg_0/Q (DFFRHQXL)           0.76       0.76 r
+  u1565/Y (NOR2BXL)                                       0.61 *     1.37 r
+  u1566/Y (NAND2XL)                                       0.24 *     1.61 f
+  u1567/Y (INVX1)                                         0.67 *     2.27 r
+  input_ready (out)                                       0.01 *     2.28 r
+  data arrival time                                                  2.28
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock reconvergence pessimism                           0.00      10.00
+  clock uncertainty                                      -0.20       9.80
+  output external delay                                  -2.00       7.80
+  data required time                                                 7.80
+  --------------------------------------------------------------------------
+  data required time                                                 7.80
+  data arrival time                                                 -2.28
+  --------------------------------------------------------------------------
+  slack (MET)                                                        5.52
+
+
+  Startpoint: u_depthwise_layer/u_pe_array/_PE_ARRAY_GEN_0_u_pe_core_output_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_depthwise_layer/_u_output_buffer_DW_OUT_SRAM_BANK_2_u_out_sram
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_depthwise_layer/u_pe_array/_PE_ARRAY_GEN_0_u_pe_core_output_valid_reg/CK (DFFRHQXL)
+                                                          0.00 #     0.00 r
+  u_depthwise_layer/u_pe_array/_PE_ARRAY_GEN_0_u_pe_core_output_valid_reg/Q (DFFRHQXL)
+                                                          1.06       1.06 r
+  u_depthwise_layer/u_pe_array/u8949/Y (MX2X1)            1.70 *     2.76 f
+  u_depthwise_layer/u_pe_array/output_point_idx_aligned[3] (pe_array_dw)
+                                                          0.00       2.76 f
+  u_depthwise_layer/u2812/Y (OAI31X1)                     3.40 *     6.16 r
+  u_depthwise_layer/u4194/Y (BUFX3)                       1.15 *     7.31 r
+  u_depthwise_layer/u2834/Y (NAND2X1)                     0.62 *     7.93 f
+  u_depthwise_layer/u2841/Y (NOR2BXL)                     5.61 *    13.54 r
+  u_depthwise_layer/_u_output_buffer_DW_OUT_SRAM_BANK_2_u_out_sram/A[1] (S018V3EBCDSP_X36Y4D8_PR)
+                                                          0.11 *    13.64 r
+  data arrival time                                                 13.64
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock reconvergence pessimism                           0.00      10.00
+  clock uncertainty                                      -0.20       9.80
+  u_depthwise_layer/_u_output_buffer_DW_OUT_SRAM_BANK_2_u_out_sram/CLK (S018V3EBCDSP_X36Y4D8_PR)
+                                                          0.00       9.80 r
+  library setup time                                     -0.61       9.19
+  data required time                                                 9.19
+  --------------------------------------------------------------------------
+  data required time                                                 9.19
+  data arrival time                                                -13.64
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -4.46
+
+
+1

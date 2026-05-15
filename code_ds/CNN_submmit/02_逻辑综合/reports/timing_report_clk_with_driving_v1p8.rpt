@@ -1,0 +1,67 @@
+
+
+*******************************************************************************
+* Report  : Timing                                                            *
+* Command : analyze_timing                                                    *
+*         : > ../reports/timing_report_clk_with_driving_v1p8.rpt             *
+* Design  : cnn_top                                                           *
+* Version : main_1229_2e0365ed.rel                                            *
+* Date    : 6:53 PM, 11-May-26                                                *
+*******************************************************************************
+*******************************************************************************
+* MAX Timing Analysis                                                         *
+* Analysis type : bc_wc                                                       *
+* Environment Library : slow                                                  *
+* Operating Conditions: slow                                                  *
+* Wire Load Library : slow                                                    *
+* Wire Load Model Mode:          top                                          *
+* Wire Load Model From:          default                                      *
+* Wire Load Model On Top Design:                                              *
+*******************************************************************************
+*******************************************************************************
+* Legend :                                                                    *
+* re: rising-edge                                                             *
+* fe: falling-edge                                                            *
+* pl: positive-level                                                          *
+* nl: negative-level                                                          *
+* ': inverted clock                                                           *
+* *: delay is annotated from SDF                                              *
+* &: delay is from BBox/RC-tree                                               *
+* #: delay is set by command                                                  *
+*******************************************************************************
+
+
+*******************************************************************************
+* Report  : Critical paths for each clock group                               *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+Beginpoint: u_input_distributor/state_reg[0] (re-triggered flip-flop clocked by clk)
+Endpoint: input_ready (output port clocked by clk)
+Path Group: clk
+Delay Type: max
+
+Point (Gate Type)                                    Inc.         Path  
+------------------------------------------------------------------------
+clock clk (re)                                       0.00         0.00
+clock tree delay (ideal)                             0.00         0.00
+u_input_distributor/state_reg[0]/CK (DFFRHQXL)       0.00         0.00 R
+u_input_distributor/state_reg[0]/Q (DFFRHQXL)        0.63         0.63 R
+u1565/Y (NOR2BXL)                                    0.43         1.06 R
+u1566/Y (NAND2XL)                                    0.18         1.24 F
+u1567/Y (INVX1)                                      0.42         1.66 R
+input_ready (output port)                            0.00         1.66 R
+data arrival time                                                 1.66
+
+clock clk (re)                                      10.00        10.00
+clock tree delay (ideal)                             0.00        10.00
+clock uncertainty                                   -0.20         9.80
+output external delay                               -2.00         7.80
+data required time                                                7.80
+------------------------------------------------------------------------
+data required time                                                7.80
+data arrival time                                                -1.66
+------------------------------------------------------------------------
+slack (MET)                                                       6.14
+

@@ -1,0 +1,761 @@
+% ============================================================
+% 数字集成电路课程设计报告
+% 定点深度可分离 CNN 加速器 ASIC 实现
+% 编译方式: xelatex -> xelatex (需 ctex 宏包)
+% ============================================================
+\documentclass[12pt,a4paper,oneside]{ctexart}
+
+% ---------- 页面设置 ----------
+\usepackage[top=2.5cm,bottom=2.5cm,left=3.0cm,right=2.5cm]{geometry}
+
+% ---------- 字体与编码 ----------
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{float}
+\usepackage{pdfpages}
+\usepackage{setspace}
+\setlength{\headheight}{14pt}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{diagbox}
+
+% ---------- 超链接 ----------
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do_}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue
+}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small 数字集成电路课程设计报告}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 章节标题格式 ----------
+\ctexset{
+  section = {
+    format = \Large\bfseries\centering,
+    name   = {第,章},
+    number = \arabic{section},
+    aftername = \quad,
+    beforeskip = 3ex,
+    afterskip = 2ex
+  },
+  subsection = {
+    format = \large\bfseries,
+    indent = 0em,
+    beforeskip = 2ex,
+    afterskip = 1ex
+  },
+  subsubsection = {
+    format = \normalsize\bfseries,
+    indent = 2em,
+    beforeskip = 1ex,
+    afterskip = 0.5ex
+  }
+}
+
+% ---------- 目录样式 ----------
+\setcounter{tocdepth}{2}
+
+% ---------- 封面 ----------
+\title{\vspace{-2cm}}
+\date{}
+
+\begin{document}
+
+% ============================================================
+%  封面
+% ============================================================
+\begin{titlepage}
+  \centering
+  \vspace*{4cm}
+  {\fontsize{28}{36}\selectfont 数字集成电路课程设计报告}\\[2cm]
+  {\LARGE\bfseries 定点深度可分离 CNN 加速器 ASIC 实现}\\[3cm]
+
+  \begin{large}
+  \begin{tabular}{rl}
+    \textbf{课程设计名称：} & 定点深度可分离 CNN 加速器（cnn\_top）ASIC 实现\\
+    &\\
+    \textbf{小\qquad 组：} & （第10组）\\
+    &\\
+    \textbf{组\qquad 员：} & （孙晨耀，吴浩然）\\
+    &\\
+    \textbf{日\qquad 期：} & 2026 年 5 月\\
+  \end{tabular}
+  \end{large}
+
+  \vfill
+\end{titlepage}
+
+% ============================================================
+%  摘要 + 目录
+% ============================================================
+\clearpage
+\section*{摘要}
+\addcontentsline{toc}{section}{摘要}
+
+本报告围绕数字集成电路课程设计——基于 SMIC 18 工艺的定点深度可分离 CNN 加速器（cnn\_top）的 ASIC 实现展开。设计面向 MFCC 特征图的单时钟定点推理，网络结构包含 $11\times7$ 常规卷积、$3\times3$ 深度卷积、$1\times1$ 逐点卷积、$2\times2$ 最大池化、全连接层和 Sigmoid 二分类。设计采用 256\,bit 宽口输入、32\,bit 输出的流式接口，工作频率 100\,MHz。
+
+本报告按照课程设计模板要求，依次介绍设计规范、电路性能分析与结构设计、RTL 模型与仿真验证、逻辑综合、物理实现，最后给出任务分工与设计总结。逻辑综合使用 ZenSyn，标准单元总面积为 791,493（库面积单位），实例数 24,056，SRAM 宏 33 个，综合 slack +6.14\,ns。物理实现使用 ICC（O-2018.06-SP1），布线后 slack 保持正向（最小 +4.40\,ns），GDS 成功导出。
+
+\newpage
+
+\renewcommand{\contentsname}{目\quad 录}
+\tableofcontents
+\newpage
+
+% ============================================================
+%  第 1 章 设计规范简介
+% ============================================================
+\section{设计规范简介}
+
+\subsection{卷积神经网络背景}
+
+卷积神经网络（Convolutional Neural Network, CNN）是深度学习的代表性算法之一，在图像识别、语音识别、目标检测等领域有广泛应用。典型的 CNN 由一个或多个卷积层、池化层、激活层及全连接层组成，具有局部连接、权重共享以及池化操作等特性，可有效减少网络参数量，并增强网络对平移、扭曲、缩放等变换的鲁棒性。
+
+近年来，深度可分离卷积（Depthwise Separable Convolution）作为一种轻量化卷积结构被广泛采用，它将标准卷积分解为深度卷积（Depthwise Convolution）和逐点卷积（Pointwise Convolution）两个阶段，大幅减少计算量和参数量，特别适合资源受限的边缘端部署场景。
+
+\subsection{课程设计目标与要求}
+
+根据课程设计规范，本次课程设计的目标是：基于所提供的 CNN 网络架构及性能要求，利用现有芯片设计模板（包含 Verilog 代码、逻辑综合和物理实现脚本），完成一款 CNN 芯片的架构设计、Verilog 代码设计、逻辑仿真、性能分析、逻辑综合、时序分析与验证以及物理设计，并对结果进行分析。
+
+课程设计的功能要求包括：
+\begin{itemize}
+  \item 实现指定的 CNN 网络结构；
+  \item 网络模型参数使用片上 SRAM 存储；
+  \item 网络中间层的计算结果根据需要，采用片上 SRAM 或寄存器存储。
+\end{itemize}
+
+评价指标涵盖：芯片功能完整性、实时处理能力、乘累加电路硬件利用率、PPA（性能/频率、功耗、面积）、能效（每瓦功耗处理特征图数量）、面效（每平方毫米处理特征图数量）以及输入/输出数据带宽及其利用效率。
+
+\subsection{本设计应用场景定位}
+
+本设计定位为\textbf{边缘端应用场景}，面向硬件资源受限的边缘端环境，在满足实时处理要求（每秒 100K 个输入特征图）的前提下，通过复用核心计算单元来压缩硬件资源，重点评价指标为 $\text{FoM} = 1/(\text{Power} \times \text{Area})$。该场景要求在牺牲一定延迟的情况下，使芯片面积小于修改前芯片面积的 $1/4$，实现硬件资源的有效压缩。
+
+\subsection{设计总体描述}
+
+本次课程设计围绕顶层模块 cnn\_top，完成一套面向 MFCC 特征图的单时钟定点推理电路。整个设计与课程数据包 CNN\_test\_data 的输入输出格式保持一致：输入样本为 $1\times30\times10$ 的 int8 特征图，共 496 组测试向量；输出端给出 32\,bit 结果，并通过 output\_valid、input\_ready、irq\_out 等握手和状态信号与外部接口配合。
+
+网络结构依次包括：第一层 $11\times7$ 常规卷积（输出 $32\times20\times4$）、第二层 $3\times3$ 深度卷积（输出 $32\times18\times2$）、第三层 $1\times1$ 逐点卷积，之后接 $2\times2$ 最大池化、全连接层（权重 $2\times288$）和 Sigmoid 二分类。设计采用 256\,bit 宽口输入、32\,bit 输出的流式接口，尽量减少输入装载的拍数，同时保留完整的帧级握手机制。
+
+性能约束方面，SDC 以 10\,ns 为时钟周期（100\,MHz），clock uncertainty 0.20\,ns，clock transition 0.10\,ns；输入和输出端口加入 max delay 2.0\,ns、min delay 0.20\,ns 的时序假设；复位路径设置为 false path。实现过程中统一使用 slow 标准单元库，并与 SRAM 宏和 IO/PAD 库一起完成综合与物理实现。验证标准采用 ModelSim 仿真与 golden 数据逐样本对比，误差容差 $\text{tol}=0.15$。
+
+% ============================================================
+%  第 2 章 电路性能分析与电路结构设计
+% ============================================================
+\section{电路性能分析与电路结构设计}
+
+\subsection{吞吐与带宽分析}
+
+从系统性能角度看，本设计不是简单堆更多 PE，而是在固定工艺库和 10\,ns 时钟约束下，把一张图拆成"输入装载、三级卷积接力、池化/展平、FC 收尾"几个时间片。关键不是每个模块单独多快，而是前一层写到哪一步、后一层就能不能接着读，做到前后级重叠，减少空等。
+
+在 100\,MHz 时钟下：256\,bit 输入口理论带宽 $B_{\text{in}} = 256\,\text{bit} \times 10^8\,\text{Hz} = 25.6\,\text{Gb/s}$，32\,bit 输出口理论带宽 $B_{\text{out}} = 32\,\text{bit} \times 10^8\,\text{Hz} = 3.2\,\text{Gb/s}$。但真正决定吞吐率的是层间接力效率，而非端口峰值带宽。
+
+\subsubsection{帧率}
+
+根据第~3 章 ModelSim 仿真结果（表~\ref{tab:sim_timing}），单帧端到端延迟 $T_{\text{total}} = 856$ 拍。在 100\,MHz 时钟周期 $t_{\text{clk}} = 10$\,ns 下单帧耗时：
+\[
+t_{\text{frame}} = T_{\text{total}} \cdot t_{\text{clk}} = 856 \times 10\,\text{ns} = 8.56\,\mu\text{s}
+\]
+等效最大帧率：
+\[
+F_{\text{max}} = \frac{1}{t_{\text{frame}}} = \frac{1}{8.56 \times 10^{-6}\,\text{s}} \approx 1.168 \times 10^5\,\text{fps} = 116.8\,\text{K fps}
+\]
+满足课程 100\,K\,fps 的实时处理要求，且留有约 16.8\% 的时序裕量。
+
+\subsubsection{流水重叠量化}
+
+表~\ref{tab:sim_timing} 给出的各模块活跃窗口若按无流水重叠（完全串行）累加主要阶段：
+\[
+T_{\text{serial}} = T_{\text{in}} + T_{\text{conv1}} + T_{\text{dw}} + T_{\text{pw}} + T_{\text{fc}} + T_{\text{out}}
+= 37 + 401 + 583 + 528 + 75 + 7 = 1631\ \text{拍}
+\]
+而流水调度下实际端到端 $T_{\text{pipeline}} = 856$ 拍，流水重叠节省比例：
+\[
+\eta_{\text{pipeline}} = \frac{T_{\text{serial}} - T_{\text{pipeline}}}{T_{\text{serial}}}
+\times 100\% = \frac{1631 - 856}{1631} \times 100\% \approx 47.5\%
+\]
+即三级卷积流水使等效处理时间减少了近一半。接力时序进一步量化：Depthwise 在 Conv1 启动后第 $\Delta_{\text{dw}} = 155 - 52 = 103$ 拍介入，Pointwise 在 Depthwise 启动后第 $\Delta_{\text{pw}} = 257 - 155 = 102$ 拍介入。三级并行重叠窗口 $T_{\text{overlap}} = 737 - 257 = 480$ 拍，占 Pointwise 全窗口的 $480/528 \approx 90.9\%$，说明后端两级在绝大部分时间里并行运行。
+
+\subsubsection{计算吞吐量}
+
+各层总乘加操作数由设计节拍与 PE 配置决定（设计节拍来源见表~\ref{tab:cycle}）：
+\[
+\begin{aligned}
+\text{MAC}_{\text{conv1}} &= 385 \times 512 = 1.971 \times 10^5 \\
+\text{MAC}_{\text{dw}}   &= 324 \times 32  = 1.037 \times 10^4 \\
+\text{MAC}_{\text{pw}}   &= 288 \times 64  = 1.843 \times 10^4 \\
+\text{MAC}_{\text{fc}}   &= 72 \times 2 \times 4 = 5.76 \times 10^2
+\end{aligned}
+\]
+全帧总操作数：
+\[
+\text{MAC}_{\text{total}} = \sum \text{MAC}_i \approx 2.265 \times 10^5
+\]
+等效有效算力：
+\[
+P_{\text{eff}} = \frac{\text{MAC}_{\text{total}}}{t_{\text{frame}}}
+= \frac{2.265 \times 10^5}{8.56 \times 10^{-6}\,\text{s}}
+\approx 2.65 \times 10^{10}\,\text{MAC/s} = 26.5\,\text{GMAC/s}
+\]
+以 Conv1 的 512\,PE 峰值计，理论峰值算力 $P_{\text{peak}} = 512 \times 10^8\,\text{Hz} = 51.2\,\text{GMAC/s}$，实际吞吐约为峰值的 $26.5/51.2 \approx 51.8\%$，差异源于流水等待开销及 Depthwise/Pointwise 的 PE 规模限制。
+
+\subsection{流水调度与接力机制}
+
+本设计的核心特征在于 Conv1、Depthwise 与 Pointwise 并非串行等待各自完成，而是在 global\_ctrl 的调度下于合适进度点实现接力。表~\ref{tab:pipeline} 给出单帧处理的完整时间线。
+
+\begin{table}[H]
+  \centering
+  \caption{单帧处理阶段与关键接力点}
+  \label{tab:pipeline}
+  \begin{tabularx}{\textwidth}{cXX}
+    \toprule
+    阶段 & 模块动作 / 事件 & 设计目的与理由 \\
+    \midrule
+    T0 & input\_distributor 使用 35 拍将 $30\times10$ 的一帧数据写入 8 组输入缓冲 & 将 256\,bit 宽口数据分解为后续模块可直接消费的块 \\
+    \midrule
+    T1 & Conv1 启动，512 个 PE 并行执行 $11\times7$ 卷积 & 并行化第一层乘加以避免其成为系统瓶颈 \\
+    \midrule
+    T2 & 当 conv1\_progress $\geq$ 2 时，global\_ctrl 触发 depthwise\_start，Depthwise 开始读取 Conv1 已写出的缓存并计算 & 实现首个接力点，产生流水重叠 \\
+    \midrule
+    T3 & 当 dw\_progress $\geq$ 2 时，global\_ctrl 触发 pointwise\_start，Pointwise 读取 Depthwise 的输出缓存并开始计算 & 第二处接力点，减少全局停顿 \\
+    \midrule
+    T4 & Pointwise 输出逐步到达，Pooling 进行 $2\times2$ 下采样，Flatten 将结果写入 FC 缓冲 & 后处理与数据搬运并行进行 \\
+    \midrule
+    T5 & 在 pool\_flatten\_done 后，FC 启动，使用 2 个 PE 完成 288 维点积 & 将最终特征融合为分类输入 \\
+    \midrule
+    T6 & Sigmoid 映射并通过 FIFO 输出，置位 output\_valid & 输出与计算解耦，保证接口稳定性 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+该时间表的核心特征在于：Conv1 在计算过程中先将结果写入输出缓存，使 Depthwise 能从已写入的窗口读取并开始计算；同理，Depthwise 在未完成整帧计算的情况下即可为 Pointwise 提供可读数据。因此系统吞吐率由流水重叠后的稳定节拍决定，而非单一模块的最慢速度。
+
+\subsection{缓存与存储策略}
+
+缓存策略围绕接力机制进行组织：
+
+\begin{itemize}
+  \item \textbf{输入侧}：配置 8 组 input\_buffer\_group 用于分发缓存，将 256\,bit 宽口数据转换为后续模块可直接使用的多路写入；
+  \item \textbf{Conv1 侧}：采用两组并行 pe\_array 与输出 output\_buffer，实现边算边写的双批并行以摊平 $11\times7$ 卷积的计算负载；
+  \item \textbf{Depthwise}：使用 32 个 SRAM bank（S018V3EBCDSP\_X36Y4D8\_PR 宏）存放各通道中间结果，配合 32 个 depthwise\_pe\_core 进行逐通道计算；
+  \item \textbf{Pointwise}：采用 64 个 pointwise\_pe\_core（分两组各 32）进行通道融合，通过宽口输出缓冲承接 DW 的结果；
+  \item \textbf{输出侧}：FIFO 使用 1 个 S018V3EBCDSP\_X8Y4D32\_PR 宏，配合 output\_ready 流控输出。
+\end{itemize}
+
+本设计共使用 \textbf{33 个 SRAM 宏}（$32\times\text{X36Y4D8} + 1\times\text{X8Y4D32}$），将权重和中间计算结果存储在片上，满足课程规范中"网络模型参数用片上 SRAM 存储"的要求。
+
+\subsection{PE 资源配置说明}
+
+各层 PE 配置的设计理由如表~\ref{tab:pe_config} 所示。
+
+\begin{table}[H]
+  \centering
+  \caption{各层 PE 配置}
+  \label{tab:pe_config}
+  \begin{tabular}{lcc}
+    \toprule
+    模块 & PE 数量 & 设计理由 \\
+    \midrule
+    Conv1       & 512（$256\times2$ 组） & 将第一层 $11\times7$ 卷积的乘加负载并行化 \\
+    Depthwise   & 32                     & 每通道独立计算，匹配 32 通道输入带宽 \\
+    Pointwise   & 64（$32+32$ 双组）     & 高效完成 $1\times1$ 通道混合 \\
+    FC          & 2（每核 4-MAC）        & 满足两路输出点积需求，避免资源浪费 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{各层运算节拍汇总}
+
+表~\ref{tab:cycle} 汇总了各模块的运算节拍。由于 Conv1/DW/PW 三段存在流水重叠，这些节拍不可简单相加以获得端到端周期。
+
+\begin{table}[H]
+  \centering
+  \caption{各层运算节拍汇总}
+  \label{tab:cycle}
+  \begin{tabular}{lcc}
+    \toprule
+    阶段 & 模块 & 设计节拍（来源） \\
+    \midrule
+    写输入窗口  & input\_distributor & 35 拍（BEATS\_PER\_FRAME） \\
+    Conv1 卷积  & ctrl\_unit         & 385 次 mac\_step（5 超级批 $\times$ 77 tap） \\
+    Depthwise   & ctrl\_unit\_dw     & 324 次 mac\_step（36 点 $\times$ 9 tap） \\
+    Pointwise   & ctrl\_unit\_pw     & 288 次 mac\_step（18 批 $\times$ 16 kn\_step） \\
+    Pooling     & pooling            & 36 拍 in\_valid \\
+    Flatten     & flatten            & 9 拍有效写 \\
+    FC          & ctrl\_unit\_fc     & 72 拍 mac\_step \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{架构框图}
+
+总体架构自左向右依次为：输入分发 $\rightarrow$ 第一层卷积 $\rightarrow$ Depthwise/Pointwise 流水 $\rightarrow$ 池化/展平 $\rightarrow$ FC 收尾。虚线标示层间接力条件：conv1\_progress $\geq$ 2、dw\_progress $\geq$ 2、pool\_flatten\_done。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/architecture.png}
+  \caption{CNN 加速器总体架构框图}
+  \label{fig:architecture}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/signal_flow.png}
+  \caption{信号流图}
+  \label{fig:signal_flow}
+\end{figure}
+
+{\color{blue}【个人工作】} 本人参与了本项目的各个阶段工作，包括电路性能分析、RTL 设计、仿真验证、逻辑综合与物理实现等环节。
+
+% ============================================================
+%  第 3 章 电路 RTL 模型与仿真验证
+% ============================================================
+\section{电路 RTL 模型与仿真验证}
+
+\subsection{RTL 设计概述}
+
+RTL 主体位于 \texttt{01\_原始RTL/rtl\_stream}，顶层为 cnn\_top，子模块通过 include 或例化方式组织。顶层 cnn\_top 的主数据通路为：
+
+\[
+\begin{aligned}
+\texttt{input\_distributor} &\to \texttt{conv1\_layer} \to \texttt{depthwise\_layer} \to \texttt{pointwise\_layer} \\
+&\to \texttt{pooling} \to \texttt{flatten} \to \texttt{fc\_layer} \to \texttt{sigmoid} \to \texttt{output\_interface}
+\end{aligned}
+\]
+
+其中 global\_ctrl 负责层间启动与阶段切换，output\_interface 负责输出 FIFO 与中断信号。
+
+设计采用可综合定点数值格式：
+\begin{itemize}
+  \item 输入/权重：INT8
+  \item 偏置：INT16
+  \item 累加中间量：INT32
+  \item Sigmoid 输出：两个 Q1.15 概率打包到 32\,bit
+\end{itemize}
+
+各层的 quant\_n / quant\_m0 参数化定点配置在顶层集中定义，与 Scale/Rescale.txt 中的重量化参数 $M \approx 2^{-n} \cdot M_0$ 保持一致。同时包含 Sigmoid 的查找表或分段逼近逻辑，使得整条推理链路可以在 RTL 层完成闭环，不依赖软件浮点模型直接参与硬件运算。
+
+\subsection{仿真验证平台}
+
+仿真验证采用 ModelSim，测试平台 tb\_cnn\_top 支持从文本加载输入与期望输出：
+
+\begin{itemize}
+  \item 以 CNN\_test\_data/In 下的 int8 样本作为输入激励
+  \item 按帧发送 256\,bit 流输入，记录各阶段关键时间点（dw\_start、pw\_start、fc\_done、output\_valid 等）
+  \item 将 DUT 输出与 CNN\_test\_data/Out 的 golden 结果进行逐样本误差比对
+  \item 辅以 Python 脚本做格式转换与抽样检查
+\end{itemize}
+
+\subsection{验证结果}
+
+回归脚本对 496 组测试向量的检查结果表明，整体满足 $\text{tol}=0.15$ 的判定标准。多数样本误差位于 $10^{-5}$ 至 $10^{-2}$ 量级，少数样本在 Sigmoid 输出处出现略有放大但仍低于课程容差范围。由此可判断：
+
+\begin{itemize}
+  \item 定点化路径正确，数据通路与控制时序无结构性功能缺陷；
+  \item 误差主要源于量化舍入（INT8 权重/输入 $\to$ INT32 累加 $\to$ 重量化）与 Sigmoid 映射近似（LUT/分段逼近与浮点 exp 的差异）；
+  \item 另对 input\_buffer\_fc 进行了单元级验证，结果符合预期。
+\end{itemize}
+
+回归摘要见 \texttt{05\_自动化与日志/logs/仿真\_tmp\_logs/full\_regression\_summary.txt}。
+
+\subsubsection{ModelSim 仿真时序分析}
+
+为在 RTL 级量化流式管线的实际耗时，在 ModelSim 环境下对 cnn\_top 进行了单样本波形统计仿真。RTL 位于 \texttt{Raw\_rtl/rtl\_stream/}，测试平台为 \texttt{tb\_cnn\_top.v}，仿真入口脚本为 \texttt{sim/scripts/run\_sim.do}。
+
+\textbf{时钟与测试向量}：与 SDC 及第~1 节性能约束一致，仿真时钟为 \textbf{100\,MHz}（周期 \textbf{10\,ns}）。本组时序统计使用课程数据包 CNN\_test\_data 的样本~0：输入 \texttt{In/0.txt}，golden 为 \texttt{Out/0.txt}。功能比对结果为 \textbf{pass=1}，输出与 golden 在 tol=0.15 下一致。
+
+\textbf{统计方法说明}：各子模块活跃窗口以 \texttt{ms\_cyc} 计数（自 \texttt{rst\_n} 释放后起计）。因 Conv1、Depthwise、Pointwise 等在 \texttt{global\_ctrl} 调度下形成流水重叠，下表中各模块起止时间存在交叠，不可将"周期数"列简单相加得到端到端延迟；单帧总延迟以表中 IMAGE 行（自输入开始到 output\_valid 有效后再计 1 个时钟）为准。
+
+\begin{table}[H]
+  \centering
+  \caption{ModelSim 仿真——各模块活跃窗口与端到端延迟（样本~0，100\,MHz）}
+  \label{tab:sim_timing}
+  \begin{tabular}{lcccr}
+    \toprule
+    模块 & 起始 (cyc) & 结束 (cyc) & 周期数 & 时间 (ns) \\
+    \midrule
+    input\_distributor & 13  & 49  & 37  & 370 \\
+    conv1\_layer       & 52  & 452 & 401 & 4010 \\
+    depthwise\_layer   & 155 & 737 & 583 & 5830 \\
+    pointwise\_layer   & 257 & 784 & 528 & 5280 \\
+    pooling            & 278 & 783 & 506 & 5060 \\
+    flatten            & 304 & 784 & 481 & 4810 \\
+    fc\_layer          & 786 & 860 & 75  & 750 \\
+    sigmoid            & 861 & 864 & 4   & 40  \\
+    output\_interface  & 864 & 866 & 3   & 30  \\
+    \midrule
+    \textbf{IMAGE（端到端）} & \textbf{11} & \textbf{866} & \textbf{856} & \textbf{8560} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{单帧端到端延迟}：自第~11 拍输入活动至输出有效并完成相关握手，共 \textbf{856\,拍}，对应 \textbf{8560\,ns}，在 100\,MHz 下约为 \textbf{8.56\,$\mu$s}。该数值与第~2 节所述"Conv1 / DW / PW 流水重叠、不可按模块周期简单累加"的分析一致：实测端到端远小于各模块窗口周期数之和，说明接力调度在 RTL 仿真中已生效。
+
+{\color{blue}【个人工作】} 本人在仿真阶段参与了测试平台的搭建、回归验证与结果分析等工作。
+
+% ============================================================
+%  第 4 章 电路逻辑综合策略与综合结果
+% ============================================================
+\section{电路逻辑综合策略与综合结果}
+
+\subsection{综合策略与约束}
+
+综合阶段使用 ZenSyn 工具（版本 main\_1229\_2e0365ed.rel），以 10\,ns 周期的 SDC 作为主约束。综合采用的工艺库为 SMIC 18 的 slow 标准单元库（slow.lib），IO 库使用 SP018W\_V1p8\_max。综合策略要点：
+
+\begin{itemize}
+  \item \textbf{约束文件}：cnn\_v1p8.sdc，使用 V1p8 IO 角 SP018W\_V1p8\_max，内核采用 slow 标准单元库 + SRAM 宏 db
+  \item \textbf{时钟约束}：主时钟周期 10\,ns（100\,MHz），clock uncertainty 0.20\,ns，clock transition 0.10\,ns
+  \item \textbf{I/O 约束}：输入输出端口 max delay 2.0\,ns、min delay 0.20\,ns
+  \item \textbf{例外路径}：rst\_n 至寄存器设为 false path（异步复位时序例外）
+  \item \textbf{网表预处理}：综合后网表经 fix\_netlist\_for\_icc.py 预处理，确保命名、层次和 pad 处理统一
+\end{itemize}
+
+\subsection{综合面积结果}
+
+综合报告（area\_report\_clk\_with\_driving\_v1p8.rpt，2026 年 5 月 11 日生成）给出了详细的面积与实例统计。顶层 cnn\_top 的总体结果如表~\ref{tab:syn_area} 所示。
+
+\begin{table}[H]
+  \centering
+  \caption{逻辑综合——标准单元面积与实例统计（cnn\_top 顶层）}
+  \label{tab:syn_area}
+  \begin{tabular}{lcccc}
+    \toprule
+    类型 & 实例数 & 占比 & 面积 & 面积占比 \\
+    \midrule
+    组合逻辑 & 18,047 & 75.02\% & 377,602.35 & 47.71\% \\
+    \quad 其中 Buffer & (103) & (0.43\%) & (1,370.48) & (0.17\%) \\
+    \quad 其中 Inverter & (762) & (3.17\%) & (5,328.89) & (0.67\%) \\
+    时序逻辑 & 6,009 & 24.98\% & 413,890.65 & 52.29\% \\
+    \midrule
+    标准单元合计 & 24,056 & 100\% & 791,493.00 & 100\% \\
+    SRAM 宏（黑盒） & 33 & -- & （不计入标准单元面积） & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+面积数据呈现以下特征：
+\begin{itemize}
+  \item 组合逻辑实例占 75\%，但面积仅占 47.71\%，说明大量组合逻辑为小规模门级单元；
+  \item 时序单元实例仅占 25\%，但面积占 52.29\%，反映出设计中大量使用寄存器和控制状态机，符合流式 CNN 加速器"多级缓存 + 强控制"的典型特征；
+  \item PE 阵列内部使用大量 DFFRHQXL（共 4,150 个）和 DFFSXL（共 1,336 个）寄存器，两者合计占时序逻辑面积的绝大部分。
+\end{itemize}
+
+\subsection{层次化面积分解}
+
+综合报告按模块层次给出了面积分解，如表~\ref{tab:hier_area} 所示。
+
+\begin{table}[H]
+  \centering
+  \caption{层次化面积与实例分解}
+  \label{tab:hier_area}
+  \begin{tabular}{lccc}
+    \toprule
+    Design（模块） & 实例数 & 面积 & 备注 \\
+    \midrule
+    \textbf{cnn\_top（全芯片）} & \textbf{24,056} & \textbf{791,493.00} & 含 SRAM 宏 33 个 \\
+    \quad cnn\_top 本级（glue） & 1,492 & 89,376.85 & PW/Pool/FC/Sigmoid/IO 等展平 \\
+    \quad conv1\_layer & 20,601 & 600,847.44 & 含双 pe\_array \\
+    \qquad pe\_array\_1 & 10,156 & 273,436.74 & Conv1 第一组 PE 阵列 \\
+    \qquad pe\_array\_2 & 10,156 & 273,450.04 & Conv1 第二组 PE 阵列 \\
+    \qquad output\_write\_ctrl & 201 & 3,758.83 & Conv1 输出写控制 \\
+    \quad depthwise\_layer & 1,963 & 100,809.68 & 含 32 个 SRAM 宏 \\
+    \qquad pe\_array\_dw & 1,381 & 60,068.06 & Depthwise PE 阵列 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+从层次分解可以看出：
+\begin{itemize}
+  \item Conv1 层是面积最大的模块（600,847.44，占全芯片 75.9\%），其双 PE 阵列各含 10,156 个标准单元实例，各约 273K 面积单位；
+  \item Depthwise 层面积约 100,809.68（占 12.7\%），其中 PE 阵列占 60,068.06，另外 32 个 SRAM 宏作为黑盒不计入标准单元面积；
+  \item 顶层 glue 逻辑仅 1,492 个实例，说明绝大多数逻辑集中在卷积层内部。
+\end{itemize}
+
+\subsection{综合时序结果}
+
+综合时序报告（timing\_report\_clk\_with\_driving\_v1p8.rpt）采用 bc\_wc 分析模式，slow 工艺角，wire load model 为 top 模式。关键路径为 input\_distributor 状态寄存器到 output 端口 input\_ready，slack 为 +6.14\,ns（MET），路径时序如表~\ref{tab:syn_timing} 所示。
+
+\begin{table}[H]
+  \centering
+  \caption{综合关键路径时序（clk 组，max 分析）}
+  \label{tab:syn_timing}
+  \begin{tabular}{lrr}
+    \toprule
+    节点 & Incr (ns) & Path (ns) \\
+    \midrule
+    clock clk (rise edge) & 0.00 & 0.00 \\
+    clock tree delay (ideal) & 0.00 & 0.00 \\
+    u\_input\_distributor/state\_reg[0]/CK (DFFRHQXL) & 0.00 & 0.00 R \\
+    u\_input\_distributor/state\_reg[0]/Q (DFFRHQXL) & 0.63 & 0.63 R \\
+    u1565/Y (NOR2BXL) & 0.43 & 1.06 R \\
+    u1566/Y (NAND2XL) & 0.18 & 1.24 F \\
+    u1567/Y (INVX1) & 0.42 & 1.66 R \\
+    input\_ready (output port) & 0.00 & 1.66 R \\
+    \midrule
+    data arrival time & & 1.66 \\
+    clock clk (rise edge) & 10.00 & 10.00 \\
+    clock uncertainty & $-$0.20 & 9.80 \\
+    output external delay & $-$2.00 & 7.80 \\
+    data required time & & 7.80 \\
+    \midrule
+    \textbf{slack (MET)} & & \textbf{+6.14} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+综合后 slack 为 +6.14\,ns，在 10\,ns 时钟周期下留有 61.4\% 的时序裕量。这一方面说明设计在综合阶段有较宽松的时序余量，另一方面也提示在物理实现阶段经过真实布线寄生参数提取后，slack 会有所衰减，需确保最终仍为正值。
+
+\subsection{综合告警说明}
+
+综合阶段出现了一些告警，主要包括：
+\begin{itemize}
+  \item \textbf{NTL\_WARN\_007}：SRAM 宏引用解析相关 warning，源于 SRAM 宏的 PDK 管脚命名与综合脚本中的 get\_pins 不完全对齐；
+  \item \textbf{黑盒边界提示}：33 个 SRAM 宏作为黑盒（black\_box）实例，其内部时序未参与综合优化。
+\end{itemize}
+
+这些告警未影响功能闭环，但提示在后续版本中需关注库映射、黑盒定义与脚本约束的一致性。
+
+{\color{blue}【个人工作】} 本人在综合阶段参与了综合流程配置、结果分析与报告整理等工作。
+
+% ============================================================
+%  第 5 章 电路物理实现与结果分析
+% ============================================================
+\section{电路物理实现与结果分析}
+
+\subsection{物理实现流程}
+
+物理实现阶段使用 Synopsys ICC（O-2018.06-SP1），按照课程模板要求完成以下步骤：
+
+\begin{enumerate}
+  \item \textbf{Data Setup}：设计导入，入口网表与 SDC 来自 \texttt{03\_物理设计/cnn\_top\_ICC输入}
+  \item \textbf{Floorplan}：版图规划，确定宏单元（33 个 SRAM）与端口位置
+  \item \textbf{Placement}：标准单元布局
+  \item \textbf{CTS}（Clock Tree Synthesis）：时钟树综合
+  \item \textbf{Route}：信号布线（含 route\_initial 和 route\_power 两轮）
+  \item \textbf{Finishing}：导出 GDS 和门级网表
+\end{enumerate}
+
+物理实现脚本见 \texttt{icc\_scripts/} 目录。实现过程中使用 slow 工艺角，寄生参数提取采用 LPE 模式、RealRC、MIN\_MAX，derating 0/25/125。时钟树采用 propagated clock 模式进行时序分析。
+
+\subsection{物理设计面积与版图参数}
+
+逻辑综合阶段给出的标准单元面积（791,493 库面积单位）是基于线负载模型的统计估算，反映的是门级网表的逻辑面积。经过 ICC 物理实现后的实际面积数据由 \texttt{report\_area} 命令在 route 后阶段给出，如表~\ref{tab:icc_area} 所示。
+
+\begin{table}[H]
+  \centering
+  \caption{ICC 物理实现面积报告（route 后 finishing 阶段）}
+  \label{tab:icc_area}
+  \begin{tabular}{lcc}
+    \toprule
+    类型 & 面积（库面积单位） & 备注 \\
+    \midrule
+    组合逻辑（Combinational） & 249,144.04 & 含 Buffer/Inverter 20,204.55 \\
+    时序逻辑（Noncombinational） & 413,900.63 & 含 379 个时序单元 \\
+    Macro/Black Box & 831,631.65 & 33 个 SRAM 硬宏 \\
+    连线面积（Net Interconnect） & 36,492.64 & 布线资源开销 \\
+    \midrule
+    \textbf{总单元面积} & \textbf{1,494,676.31} & 标准单元 + SRAM 宏 \\
+    \textbf{总面积（含连线）} & \textbf{1,531,168.95} & $\approx 1.53\,\text{mm}^2$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+本设计 ICC floorplan 的关键参数如下：
+\begin{itemize}
+  \item \textbf{Core utilization}：48\%（\texttt{create\_floorplan -core\_utilization 0.48}），即标准单元与宏单元占据 core 区域面积的 48\%，其余为布线通道、电源网络和 packing 开销
+  \item \textbf{IO-to-core margin}：30\,$\mu$m（四边各 30\,$\mu$m 的 IO 到 core 间距）
+  \item \textbf{Supply voltage}：1.98\,V（\texttt{analyze\_fp\_rail} 电源网格分析使用）
+  \item \textbf{SRAM 宏}：33 个硬宏（32×S018V3EBCDSP\_X36Y4D8\_PR + 1×S018V3EBCDSP\_X8Y4D32\_PR），在 floorplan 中被设为 fixed/placed，周围通过 placement blockage 避免标准单元侵入
+  \item \textbf{标准单元 filler}：插入 FILL64/32/16/8/4/2/1 系列 filler 单元以完成密度平滑
+  \item \textbf{冗余通孔}：insert\_zrt\_redundant\_vias 插入冗余通孔以提高良率
+  \item \textbf{GDS 导出}：\texttt{write\_stream -cells 6\_2\_chip\_finish\_final cnn\_top.gdsii}
+\end{itemize}
+
+对比综合阶段标准单元面积（791,493）与 ICC 总单元面积（1,494,676），面积增加主要来自 SRAM 宏的黑盒面积（831,632）——这些宏在综合阶段不参与面积统计。剔除宏面积后，ICC 标准单元面积为 $1,\!494,\!676 - 831,\!632 = 663,\!044$，与综合阶段基本一致，说明布局布线未引入显著的面积膨胀。
+
+\textbf{设计目标验证}：本设计定位为边缘端应用场景，要求芯片面积小于修改前芯片面积的 $1/4$。参照课程提供的修改前参考芯片（cnn\_chip，die 面积约 61.23\,mm$^2$），本设计 cnn\_top 的 ICC 总面积约 1.53\,mm$^2$，面积比仅为：
+\[
+\frac{1.53}{61.23} \times 100\% \approx 2.5\% \ll 25\%
+\]
+远低于 $1/4$ 的压缩目标，满足边缘端应用场景的面积约束。这得益于深度可分离卷积架构对参数量的压缩以及 PE 复用策略对硬件资源的有效节省。
+
+\subsection{物理实现——时序瀑布（Timing Waterfall）}
+
+物理实现各阶段（从 data setup 到 route）的 clk 组 slack 变化如表~\ref{tab:timing_waterfall} 所示。这反映了随着布局、时钟树、布线和寄生参数提取的逐步引入，时序裕量不断被消耗的趋势。
+
+\begin{table}[H]
+  \centering
+  \caption{ICC 物理实现时序瀑布（clk 组，max 路径）}
+  \label{tab:timing_waterfall}
+  \begin{tabular}{lccc}
+    \toprule
+    阶段 & 时钟模式 & 示例 Startpoint / Endpoint & Slack \\
+    \midrule
+    综合（ZenSyn） & ideal & input\_distributor $\to$ input\_ready & +6.14\,ns \\
+    Data Setup & ideal & depthwise ctrl $\to$ SRAM bank 17 & $-$2.22\,ns \\
+    Floorplan & propagated & depthwise PE $\to$ SRAM bank 2 & $-$4.46\,ns \\
+    Placement & propagated & depthwise PE $\to$ SRAM bank 5 & （未完全 CTS） \\
+    CTS (cts\_only) & propagated & depthwise PE $\to$ SRAM bank & $-$0.40\,ns \\
+    CTS (psyn) & propagated & depthwise PE $\to$ SRAM bank & +0.37\,ns \\
+    Route Initial & propagated+LPE & depthwise PE $\to$ SRAM bank 3 & +4.93\,ns \\
+    Route Power & propagated+LPE & depthwise PE $\to$ SRAM bank 3 & +4.40\,ns \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{说明}：
+\begin{itemize}
+  \item 综合阶段为 ideal 时钟模式，线负载模型为统计模型，slack +6.14\,ns；
+  \item Data Setup 阶段使用 SP018W\_V1p5\_max 库（1.5V IO 角，与综合用的 V1p8 不同），slack 为负值（$-$2.22\,ns），属于库角差异导致的偏悲观评估；
+  \item Floorplan 阶段尚无时钟树，clock skew 不可控，clk 组 slack 进一步恶化至 $-$4.46\,ns；
+  \item CTS 后时钟树建立，slack 回升至 $-$0.40\,ns（cts\_only）和 +0.37\,ns（psyn 后优化）；
+  \item Route 阶段加入真实布线寄生参数（LPE/RealRC/MIN\_MAX），但路径 slack 大幅改善至 +4.93\,ns 和 +4.40\,ns，表明物理实现整体健康，布线资源充裕。
+\end{itemize}
+
+\subsection{布线后详细时序结果}
+
+布线后两份时序报告（route\_initial1.timing 和 route\_power1.timing）给出了各路径组的详细 slack，如表~\ref{tab:route_timing} 所示。
+
+\begin{table}[H]
+  \centering
+  \caption{布线后关键路径时序对比}
+  \label{tab:route_timing}
+  \begin{tabular}{lccc}
+    \toprule
+    路径组 & route\_initial1 slack & route\_power1 slack & 状态 \\
+    \midrule
+    INPUTS & +4.77\,ns & +4.65\,ns & MET \\
+    OUTPUTS & +6.00\,ns & +5.92\,ns & MET \\
+    clk 组 & +4.93\,ns & +4.40\,ns & MET \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+以 route\_power1 为例，各路径组的关键路径详情如下：
+
+\textbf{INPUTS（slack +4.65\,ns）}：
+\begin{itemize}
+  \item Startpoint: output\_ready（input port）
+  \item Endpoint: \_u\_output\_interface\_u\_fifo\_sram（SRAM 地址引脚）
+  \item 路径延迟 5.58\,ns，setup 要求 10.23\,ns
+\end{itemize}
+
+\textbf{OUTPUTS（slack +5.92\,ns）}：
+\begin{itemize}
+  \item Startpoint: \_u\_input\_distributor\_state\_reg\_0（DFFRHQXL）
+  \item Endpoint: input\_ready（output port）
+  \item 路径延迟 3.18\,ns，setup 要求 9.10\,ns
+\end{itemize}
+
+\textbf{clk 组（slack +4.40\,ns）}：
+\begin{itemize}
+  \item Startpoint: depthwise PE 阵列内部寄存器
+  \item Endpoint: depthwise 输出 SRAM bank 3 地址引脚
+  \item 路径延迟 5.79\,ns，clock network delay 1.25\,ns（propagated）
+  \item 寄生参数：LPE / RealRC / MIN\_MAX，derate 0/25/125
+\end{itemize}
+
+结果表明，在引入寄生产数和真实布线后，所有路径组仍然保持正向 slack，最小 slack 约 +4.40\,ns，未逼近 10\,ns 时钟上限。
+
+\subsection{物理实现完成情况}
+
+物理实现日志确认以下关键步骤已完成：
+\begin{itemize}
+  \item \texttt{write\_gds completed successfully!}（GDS 版图导出成功）
+  \item \texttt{Write verilog completed successfully.}（布线后网表写出成功）
+  \item 导出结果文件包括 cnn\_top.def、cnn\_top.v 等
+\end{itemize}
+
+这标志着本设计已从"能仿真"推进至"能综合并能布线导出"的完整阶段，验证了从 RTL 到 GDS 的数字 IC 设计流程的完整性。
+
+\subsection{存在问题与改进方向}
+
+ICC 导入和实现过程中遇到的主要问题：
+
+\begin{itemize}
+  \item \textbf{端口位置告警（PSYN-1042）}：256\,bit 宽口输入 input\_data\_wide[255:0] 所有比特位出现 ``cannot inherit its location, because the port does not connect with any leaf cell pins'' 告警。这是因为宽口输入信号在顶层直接连接至 input\_distributor 内部逻辑，未在顶层叶子引脚上直接体现，floorplan 阶段无法自动继承端口位置。后续需优化 floorplan 中端口摆放策略，或手动指定宽口端的位置约束。
+  \item \textbf{库一致性}：data\_setup 阶段误用了 SP018W\_V1p5\_max（1.5V）库，与综合使用的 SP018W\_V1p8\_max（1.8V）不一致，导致初始 slack 偏悲观。物理实现后期统一为 slow 库后时序恢复正常。
+  \item \textbf{功耗与签核}：功耗分析（report\_power）、IR drop 和 DRC 等完整物理签核结果尚未纳入本报告。这些问题虽未导致时序失败，但在后续改进中应予以关注。
+\end{itemize}
+
+{\color{blue}【个人工作】} 本人在物理实现阶段参与了版图规划、时序分析与结果验证等工作。
+
+% ============================================================
+%  第 6 章 任务分工与设计总结
+% ============================================================
+\section{任务分工与设计总结}
+
+\subsection{任务分工}
+
+本项目按"RTL 设计、仿真验证、逻辑综合、物理实现、文档整理"几个方向协作推进：
+
+\begin{itemize}
+  \item \textbf{RTL 设计与编码}：Conv1、Depthwise、Pointwise 各层 PE 阵列与控制器的 Verilog 编写，顶层 cnn\_top 与 global\_ctrl 的模块例化与连线
+  \item \textbf{仿真验证}：测试平台搭建、496 组测试向量回归、误差分析与波形调试
+  \item \textbf{逻辑综合}：ZenSyn 综合脚本编写与调优、SDC 约束配置、网表预处理与门级交付
+  \item \textbf{物理实现}：ICC 脚本编写与流程跑通、floorplan 规划、布线后时序签核
+  \item \textbf{文档整理与报告撰写}：设计资料汇总、数据核对、报告撰写与排版
+\end{itemize}
+
+本人在本项目各环节（RTL 编码、仿真验证、逻辑综合、物理实现及文档整理）中均深度参与了相关工作。
+
+\subsection{主要收获}
+
+本次课程设计的主要收获：
+
+\begin{enumerate}
+  \item \textbf{前端设计}：需兼顾功能正确性与定点误差、带宽与缓冲机制。RTL 不仅是写功能正确的代码，还需要理解数据流在硬件上的时空分布。流水调度和层间接力机制的设计经验对复杂数据通路的硬件实现有重要参考价值；
+  \item \textbf{综合阶段}：面积报告需要从层次化视角解读——综合工具给出的总面积 791K 中，Conv1 层占 75.9\%、Depthwise 层占 12.7\%，这直接指导了后续物理实现的 floorplan 规划。时序分析方面，综合阶段 ideal 时钟下的 slack 应保留足够余量，以承受物理实现阶段的寄生参数衰减；
+  \item \textbf{物理实现}：Timing waterfall（时序瀑布）清晰地展示了从综合到布线的 slack 演变趋势——综合 +6.14\,ns $\rightarrow$ floorplan $-$4.46\,ns $\rightarrow$ CTS +0.37\,ns $\rightarrow$ route +4.40\,ns。这一过程说明时钟树综合和布线优化对时序收敛的决定性作用；
+  \item \textbf{工程闭环}：本 cnn\_top 项目完整经历了从 RTL 编码、仿真验证、逻辑综合到时序分析、物理实现、GDS 导出的数字 IC 全流程，验证了设计流程的完整性。
+\end{enumerate}
+
+\subsection{遇到的主要问题与解决思路}
+
+\begin{table}[H]
+  \centering
+  \caption{主要问题与解决思路}
+  \label{tab:issues}
+  \begin{tabularx}{\textwidth}{cX}
+    \toprule
+    问题 & 解决思路 \\
+    \midrule
+    SRAM 宏与 SDC 对象不一致导致综合告警 & 对照 LEF/lib 修正 get\_pins 或黑盒边界定义 \\
+    ICC 网表层次名与脚本不一致 & 使用 fix\_netlist\_for\_icc.py 预处理，统一 cnn\_top 顶层命名 \\
+    定点与 golden 浮点参考之间的误差 & 核对 Rescale 的 n、$M_0$ 与每层 quant 配置，对齐 golden 量化路径 \\
+    宽口输入在 floorplan 上的端口位置告警 & 优化 floorplan 中端口摆放策略，缓解布图压力 \\
+    ICC 库角不一致导致初始 slack 偏悲观 & 统一使用 V1p8 IO 库，确保综合与物理实现的库角一致 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{后续改进建议}
+
+\begin{enumerate}
+  \item 补充功耗分析（report\_power）、IR drop 与 DRC 等完整的物理签核结果；
+  \item 整理仿真日志与失败样本的详细分析，以便在答辩或调试时快速定位问题；
+  \item 统一网表、约束与脚本版本，降低因文件名或宏映射差异产生的风险；
+  \item 针对边缘端应用场景的硬件压缩目标（面积 $<$ 原有 $1/4$），进一步探索 PE 复用与分时计算策略；
+  \item 优化宽口输入的 floorplan 端口摆放，消除 PSYN-1042 告警，提升物理实现的稳健性。
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,136 @@
+Warning: Clock network timing may not be up-to-date since only 85.046730 percentage of clock nets are routed. (TIM-233)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : cnn_top
+Version: O-2018.06-SP1
+Date   : Mon May 11 16:45:24 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+Operating Conditions: slow   Library: slow
+	Parasitic source    : LPE
+	Parasitic mode      : RealRVirtualC
+	Extraction mode     : MIN_MAX
+	Extraction derating : 0/25/125
+
+Information: Percent of Arnoldi-based delays =  6.39%
+
+  Startpoint: input_valid
+              (input port clocked by clk)
+  Endpoint: _u_input_distributor_beat_count_reg_4
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: INPUTS
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             1.30       1.30
+  input external delay                                    2.00       3.30 r
+  input_valid (in)                                        0.00       3.30 r
+  u2943/Y (NOR2BXL)                                       0.38       3.68 r
+  u2958/Y (AND3XL)                                        0.39       4.07 r
+  u2959/Y (AND2XL)                                        0.49       4.56 r
+  u2960/Y (NAND3XL)                                       0.24       4.80 f
+  u2961/Y (NAND2BXL)                                      0.28       5.07 r
+  u2965/Y (NOR2XL)                                        0.13       5.20 f
+  _u_input_distributor_beat_count_reg_4/D (DFFRHQXL)      0.00       5.20 f
+  data arrival time                                                  5.20
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (propagated)                        1.24      11.24
+  clock reconvergence pessimism                           0.00      11.24
+  clock uncertainty                                      -0.50      10.74
+  _u_input_distributor_beat_count_reg_4/CK (DFFRHQXL)     0.00      10.74 r
+  library setup time                                     -0.21      10.53
+  data required time                                                10.53
+  --------------------------------------------------------------------------
+  data required time                                                10.53
+  data arrival time                                                 -5.20
+  --------------------------------------------------------------------------
+  slack (MET)                                                        5.33
+
+
+  Startpoint: _u_output_interface_entry_count_reg_1
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: fifo_empty (output port clocked by clk)
+  Path Group: OUTPUTS
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        1.31       1.31
+  _u_output_interface_entry_count_reg_1/CK (DFFRHQXL)     0.00       1.31 r
+  _u_output_interface_entry_count_reg_1/Q (DFFRHQXL)      0.64       1.94 f
+  U38/Y (CLKBUFX3)                                        0.38       2.32 f
+  u1569/Y (OR3XL)                                         0.68       3.00 f
+  u1570/Y (NOR2X4)                                        0.41       3.41 r
+  fifo_empty (out)                                        0.00       3.41 r
+  data arrival time                                                  3.41
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             1.30      11.30
+  clock reconvergence pessimism                           0.00      11.30
+  clock uncertainty                                      -0.50      10.80
+  output external delay                                  -2.00       8.80
+  data required time                                                 8.80
+  --------------------------------------------------------------------------
+  data required time                                                 8.80
+  data arrival time                                                 -3.41
+  --------------------------------------------------------------------------
+  slack (MET)                                                        5.39
+
+
+  Startpoint: u_depthwise_layer/u_pe_array/_PE_ARRAY_GEN_0_u_pe_core_output_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_depthwise_layer/_u_output_buffer_DW_OUT_SRAM_BANK_5_u_out_sram
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        1.35       1.35
+  u_depthwise_layer/u_pe_array/_PE_ARRAY_GEN_0_u_pe_core_output_valid_reg/CK (DFFRHQXL)
+                                                          0.00       1.35 r
+  u_depthwise_layer/u_pe_array/_PE_ARRAY_GEN_0_u_pe_core_output_valid_reg/Q (DFFRHQXL)
+                                                          0.89       2.23 r
+  u_depthwise_layer/u_pe_array/output_valid_bus[0] (pe_array_dw)
+                                                          0.00       2.23 r
+  u_depthwise_layer/U3/Y (BUFX8)                          0.32       2.55 r
+  u_depthwise_layer/u_pe_array/IN0 (pe_array_dw)          0.00       2.55 r
+  u_depthwise_layer/u_pe_array/u8950/Y (MX2X1)            2.11       4.66 r
+  u_depthwise_layer/u_pe_array/output_point_idx_aligned[2] (pe_array_dw)
+                                                          0.00       4.66 r
+  u_depthwise_layer/U40/Y (CLKBUFX12)                     0.86       5.52 r
+  u_depthwise_layer/u2815/Y (OR4XL)                       3.49       9.02 r
+  u_depthwise_layer/U89/Y (BUFX16)                        0.83       9.85 r
+  u_depthwise_layer/u2865/Y (NOR2BXL)                     0.16      10.01 f
+  u_depthwise_layer/U98/Y (CLKBUFX8)                      0.35      10.36 f
+  u_depthwise_layer/_u_output_buffer_DW_OUT_SRAM_BANK_5_u_out_sram/A[5] (S018V3EBCDSP_X36Y4D8_PR)
+                                                          0.00      10.36 f
+  data arrival time                                                 10.36
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (propagated)                        1.27      11.27
+  clock reconvergence pessimism                           0.02      11.29
+  clock uncertainty                                      -0.50      10.79
+  u_depthwise_layer/_u_output_buffer_DW_OUT_SRAM_BANK_5_u_out_sram/CLK (S018V3EBCDSP_X36Y4D8_PR)
+                                                          0.00      10.79 r
+  library setup time                                     -0.83       9.97
+  data required time                                                 9.97
+  --------------------------------------------------------------------------
+  data required time                                                 9.97
+  data arrival time                                                -10.36
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.40
+
+
+1

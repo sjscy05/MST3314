@@ -1,0 +1,39 @@
+sequenceDiagram
+    participant IN as InputDistributor
+    participant GC as GlobalCtrl
+    participant C1 as Conv1
+    participant C1BUF as Conv1_BUF
+    participant DW as Depthwise
+    participant DWBUF as DW_BUF
+    participant PW as Pointwise
+    participant POOL as Pooling
+    participant FL as Flatten
+    participant FC as FC
+    participant SIG as Sigmoid
+    participant OUT as OutputInterface
+
+    IN->>C1: input_data_wide[255:0], input_valid / input_ready
+    C1->>C1BUF: out_data[255:0], write (conv1_progress++)
+    C1->>GC: conv1_progress
+
+    alt conv1_progress ≥ 2
+      GC->>DW: depthwise_start
+      C1BUF->>DW: ifmap_rd_en, ifmap_addr -> wide_rd_data
+      DW->>DWBUF: write wide_rd_data (dw_progress++)
+      DW->>GC: dw_progress
+    end
+
+    alt dw_progress ≥ 2
+      GC->>PW: pointwise_start
+      DWBUF->>PW: wide_rd_data -> out_stream_data_wide
+      PW->>POOL: out_stream_valid, point_idx
+    end
+
+    POOL->>FL: pool_windows (write FC buffer)
+    FL->>GC: pool_flatten_done
+    GC->>FC: fc_start
+    FC->>SIG: fc_out, out_valid
+    SIG->>OUT: sigmoid_out -> FIFO
+    OUT->>IN: output_ready (flow control)
+
+    note over C1BUF,DWBUF: Conv1/DW output buffers (SRAM banks)

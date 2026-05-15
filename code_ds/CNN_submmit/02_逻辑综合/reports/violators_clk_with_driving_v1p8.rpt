@@ -1,0 +1,242 @@
+WARNING: Reference of instance 'u_output_interface/u_fifo_sram' in design
+         'cnn_top' to 'S018V3EBCDSP_X8Y4D32_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[0].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[1].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[2].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[3].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[4].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[5].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[6].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[7].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[8].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[9].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[10].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[11].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[12].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[13].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[14].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[15].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[16].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[17].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[18].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[19].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[20].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[21].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[22].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[23].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[24].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[25].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[26].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[27].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[28].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[29].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[30].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+WARNING: Reference of instance
+         'u_output_buffer/DW_OUT_SRAM_BANK[31].u_out_sram' in design
+         'depthwise_layer' to 'S018V3EBCDSP_X36Y4D8_PR' cannot be resolved.
+         (NTL_WARN_007)
+
+
+*******************************************************************************
+* Report  : Maximal/setup time constraint                                     *
+* Command : analyze_constraint -all_violators >                               *
+*         : ../reports/violators_clk_with_driving_v1p8.rpt                    *
+* Design  : cnn_top                                                           *
+* Version : main_1229_2e0365ed.rel                                            *
+* Date    : 6:53 PM, 11-May-26                                                *
+*******************************************************************************
+
+
+*******************************************************************************
+* Report  : Minimal/hold time constraint                                      *
+* Command : analyze_constraint -all_violators >                               *
+*         : ../reports/violators_clk_with_driving_v1p8.rpt                    *
+* Design  : cnn_top                                                           *
+* Version : main_1229_2e0365ed.rel                                            *
+* Date    : 6:53 PM, 11-May-26                                                *
+*******************************************************************************
+
+
+
+*******************************************************************************
+* Report  : Minimum Pulse Width of Pins                                       *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+
+*******************************************************************************
+* Report  : Minimum Period of Pins                                            *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+
+*******************************************************************************
+* Report  : Maximum Capacitance of Cells                                      *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+
+*******************************************************************************
+* Report  : Maximum Capacitance of Nets                                       *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+
+
+
+
+*******************************************************************************
+* Report  : Maximum Transition of Pins                                        *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+
+
+*******************************************************************************
+* Report  : Maximum Transition of Nets                                        *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+
+
+*******************************************************************************
+* Report  : Minimum Transition of Pins                                        *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+
+
+*******************************************************************************
+* Report  : Minimum Transition of Nets                                        *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+
+*******************************************************************************
+* Report  : Maximum Fanout of Cells                                           *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+
+*******************************************************************************
+* Report  : Maximum Fanout of Nets                                            *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+
+*******************************************************************************
+* Report  : Top Port Connection Class                                         *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+
+
+
+*******************************************************************************
+* Report  : Connection Class                                                  *
+* Design  : cnn_top                                                           *
+*******************************************************************************
+

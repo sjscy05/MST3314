@@ -1,0 +1,62 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : cnn_top
+Version: O-2018.06-SP1
+Date   : Mon May 11 16:43:47 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: SP018W_V1p5_max   Library: SP018W_V1p5_max
+
+  Startpoint: u_depthwise_layer/_u_ctrl_unit_point_counter_reg_4
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_depthwise_layer/_u_output_buffer_DW_OUT_SRAM_BANK_17_u_out_sram
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_depthwise_layer/_u_ctrl_unit_point_counter_reg_4/CK (DFFRHQXL)
+                                                          0.00 #     0.00 r
+  u_depthwise_layer/_u_ctrl_unit_point_counter_reg_4/Q (DFFRHQXL)
+                                                          2.57       2.57 r
+  u_depthwise_layer/u_pe_array/output_point_idx[4] (pe_array_dw)
+                                                          0.00       2.57 r
+  u_depthwise_layer/u_pe_array/u36969/Y (BUFX1)           0.27       2.84 r
+  u_depthwise_layer/u_pe_array/u36373/Y (CLKBUFX3)        0.21       3.05 r
+  u_depthwise_layer/u_pe_array/u36372/Y (BUFX3)           0.16       3.21 r
+  u_depthwise_layer/u_pe_array/u8948/Y (MX2X1)            3.06       6.27 r
+  u_depthwise_layer/u_pe_array/output_point_idx_aligned[4] (pe_array_dw)
+                                                          0.00       6.27 r
+  u_depthwise_layer/u2812/Y (OAI31X1)                     1.35       7.62 f
+  u_depthwise_layer/u4194/Y (BUFX3)                       1.16       8.78 f
+  u_depthwise_layer/u2972/Y (NAND2X1)                     1.68      10.46 r
+  u_depthwise_layer/u2980/Y (NOR2BXL)                     0.55      11.00 f
+  u_depthwise_layer/_u_output_buffer_DW_OUT_SRAM_BANK_17_u_out_sram/A[0] (S018V3EBCDSP_X36Y4D8_PR)
+                                                          0.00      11.00 f
+  data arrival time                                                 11.00
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock reconvergence pessimism                           0.00      10.00
+  clock uncertainty                                      -0.20       9.80
+  u_depthwise_layer/_u_output_buffer_DW_OUT_SRAM_BANK_17_u_out_sram/CLK (S018V3EBCDSP_X36Y4D8_PR)
+                                                          0.00       9.80 r
+  library setup time                                     -1.01       8.79
+  data required time                                                 8.79
+  --------------------------------------------------------------------------
+  data required time                                                 8.79
+  data arrival time                                                -11.00
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.22
+
+
+1

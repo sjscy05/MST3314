@@ -1,0 +1,17 @@
+flowchart LR
+    IN["Input Distributor\n(256-bit, 35 cycles)"] --> C1["Conv1 Layer\n512 PEs\n385 mac_step"]
+    C1 --> C1BUF[("Conv1 Output Buffer\n(Dual-batch SRAM)")]
+    C1BUF --> DW["Depthwise Layer\n32 PEs\n324 mac_step"]
+    DW --> DWBUF[("Depthwise Output Buffer\n(32-bank SRAM)")]
+    DWBUF --> PW["Pointwise Layer\n64 PEs\n288 mac_step"]
+    PW --> POOL["Pooling (2x2)\n36 cycles"]
+    POOL --> FLAT["Flatten\n9 cycles to FC"]
+    FLAT --> FC["FC Layer\n2 PEs\n72 mac_step"]
+    FC --> SIG["Sigmoid & Output\nFIFO"]
+
+    C1 -. "conv1_progress ≥ 2" .-> DW
+    DW -. "dw_progress ≥ 2" .-> PW
+    FLAT -. "pool_flatten_done" .-> FC
+
+    classDef cache fill:#f7f7f7,stroke:#666,stroke-width:1px; 
+    class C1BUF,DWBUF cache;

@@ -1,0 +1,623 @@
+/*
+    Copyright (c) 2026 SMIC
+    Filename:      S018V3EBCDSP_X8Y4D32_PR_ff_1.98_-40.lib
+    IP code:       S018V3EBCDSP
+    Version:       0.1.a
+    CreateDate:    Mar 31, 2026
+
+    Synopsys Technology Library for Single-PORT SRAM
+    SMIC 0.18um V3EBCD
+
+    Configuration: -instname S018V3EBCDSP_X8Y4D32_PR -rows 8 -bits 32 -mux 4 
+    Redundancy: Off
+    Bit-Write: Off
+*/
+
+/* DISCLAIMER                                                                      */
+/*                                                                                 */  
+/*   SMIC hereby provides the quality information to you but makes no claims,      */
+/* promises or guarantees about the accuracy, completeness, or adequacy of the     */
+/* information herein. The information contained herein is provided on an "AS IS"  */
+/* basis without any warranty, and SMIC assumes no obligation to provide support   */
+/* of any kind or otherwise maintain the information.                              */  
+/*   SMIC disclaims any representation that the information does not infringe any  */
+/* intellectual property rights or proprietary rights of any third parties. SMIC   */
+/* makes no other warranty, whether express, implied or statutory as to any        */
+/* matter whatsoever, including but not limited to the accuracy or sufficiency of  */
+/* any information or the merchantability and fitness for a particular purpose.    */
+/* Neither SMIC nor any of its representatives shall be liable for any cause of    */
+/* action incurred to connect to this service.                                     */  
+/*                                                                                 */
+/* STATEMENT OF USE AND CONFIDENTIALITY                                            */  
+/*                                                                                 */  
+/*   The following/attached material contains confidential and proprietary         */  
+/* information of SMIC. This material is based upon information which SMIC         */  
+/* considers reliable, but SMIC neither represents nor warrants that such          */
+/* information is accurate or complete, and it must not be relied upon as such.    */
+/* This information was prepared for informational purposes and is for the use     */
+/* by SMIC's customer only. SMIC reserves the right to make changes in the         */  
+/* information at any time without notice.                                         */  
+/*   No part of this information may be reproduced, transmitted, transcribed,      */  
+/* stored in a retrieval system, or translated into any human or computer          */ 
+/* language, in any form or by any means, electronic, mechanical, magnetic,        */  
+/* optical, chemical, manual, or otherwise, without the prior written consent of   */
+/* SMIC. Any unauthorized use or disclosure of this material is strictly           */  
+/* prohibited and may be unlawful. By accepting this material, the receiving       */  
+/* party shall be deemed to have acknowledged, accepted, and agreed to be bound    */
+/* by the foregoing limitations and restrictions. Thank you.                       */  
+/*                                                                                 */  
+
+library(S018V3EBCDSP_X8Y4D32_PR_ff_1.98_-40) {
+	delay_model		: table_lookup;
+	time_unit		: "1ns";
+	voltage_unit		: "1V";
+	current_unit		: "1mA";
+	leakage_power_unit	: "1mW";
+	nom_process		: 1;
+	nom_temperature		: -40;
+	nom_voltage		: 1.98;
+	capacitive_load_unit	 (1,pf);
+
+	pulling_resistance_unit	        : "1kohm";
+
+	/* additional header data */
+	default_cell_leakage_power      : 0;
+	default_fanout_load		: 1;
+	default_inout_pin_cap		: 0.005;
+	default_input_pin_cap		: 0.005;
+	default_output_pin_cap		: 0.0;
+	default_max_transition		: 1.500;
+
+        /* default attributes */
+        default_leakage_power_density : 0.0;
+        slew_derate_from_library      : 1.000;
+        slew_lower_threshold_pct_fall : 10.000;
+        slew_upper_threshold_pct_fall : 90.000;
+        slew_lower_threshold_pct_rise : 10.000;
+        slew_upper_threshold_pct_rise : 90.000;
+        input_threshold_pct_fall      : 50.000;
+        input_threshold_pct_rise      : 50.000;
+        output_threshold_pct_fall     : 50.000;
+        output_threshold_pct_rise     : 50.000;
+
+ 	/* k-factors */
+ 	k_process_cell_fall             : 1;
+ 	k_process_cell_leakage_power    : 0;
+ 	k_process_cell_rise             : 1;
+ 	k_process_fall_transition       : 1;
+ 	k_process_hold_fall             : 1;
+ 	k_process_hold_rise             : 1;
+ 	k_process_internal_power        : 0;
+ 	k_process_min_pulse_width_high  : 1;
+ 	k_process_min_pulse_width_low   : 1;
+ 	k_process_pin_cap               : 0;
+ 	k_process_recovery_fall         : 1;
+ 	k_process_recovery_rise         : 1;
+ 	k_process_rise_transition       : 1;
+ 	k_process_setup_fall            : 1;
+ 	k_process_setup_rise            : 1;
+ 	k_process_wire_cap              : 0;
+ 	k_process_wire_res              : 0;
+	k_temp_cell_fall		: 0.000;
+	k_temp_cell_rise		: 0.000;
+	k_temp_hold_fall                : 0.000;
+	k_temp_hold_rise                : 0.000;
+	k_temp_min_pulse_width_high     : 0.000;
+	k_temp_min_pulse_width_low      : 0.000;
+	k_temp_min_period               : 0.000;
+	k_temp_rise_propagation         : 0.000;
+	k_temp_fall_propagation         : 0.000;
+	k_temp_rise_transition          : 0.0;
+	k_temp_fall_transition          : 0.0;
+	k_temp_recovery_fall            : 0.000;
+	k_temp_recovery_rise            : 0.000;
+	k_temp_setup_fall               : 0.000;
+	k_temp_setup_rise               : 0.000;
+	k_volt_cell_fall                : 0.000;
+	k_volt_cell_rise                : 0.000;
+	k_volt_hold_fall                : 0.000;
+	k_volt_hold_rise                : 0.000;
+	k_volt_min_pulse_width_high     : 0.000;
+	k_volt_min_pulse_width_low      : 0.000;
+	k_volt_min_period               : 0.000;
+	k_volt_rise_propagation         : 0.000;
+	k_volt_fall_propagation         : 0.000;
+	k_volt_rise_transition	        : 0.0;
+	k_volt_fall_transition	        : 0.0;
+	k_volt_recovery_fall            : 0.000;
+	k_volt_recovery_rise            : 0.000;
+	k_volt_setup_fall               : 0.000;
+	k_volt_setup_rise               : 0.000;
+
+        operating_conditions(ff_1.98_-40) {
+		process	         : 1;
+		temperature	 : -40;
+		voltage	         : 1.98;
+		tree_type	 : balanced_tree;
+	}
+        default_operating_conditions : ff_1.98_-40;
+	wire_load("sample") {
+		resistance	 : 1.6e-05;
+		capacitance	 : 0.0002;
+		area	 : 1.7;
+  		slope	 : 500;
+		fanout_length	 (1,500);
+	}
+        lu_table_template(S018V3EBCDSP_X8Y4D32_PR_bist_mux_delay_template) {
+           variable_1 : input_net_transition;
+           variable_2 : total_output_net_capacitance;
+               index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+               index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+        }
+        lu_table_template(S018V3EBCDSP_X8Y4D32_PR_mux_mem_out_delay_template) {
+           variable_1 : input_net_transition;
+           variable_2 : total_output_net_capacitance;
+               index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+               index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+        }
+        lu_table_template(S018V3EBCDSP_X8Y4D32_PR_mem_out_delay_template) {
+           variable_1 : input_net_transition;
+           variable_2 : total_output_net_capacitance;
+               index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+               index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+        }
+	lu_table_template(S018V3EBCDSP_X8Y4D32_PR_bist_mux_slew_template) {
+           variable_1 : total_output_net_capacitance;
+           index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+        }
+	lu_table_template(S018V3EBCDSP_X8Y4D32_PR_mem_out_slew_template) {
+           variable_1 : total_output_net_capacitance;
+           index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+        }
+	lu_table_template(S018V3EBCDSP_X8Y4D32_PR_clk_setup_constraint_template) {
+           variable_1 : related_pin_transition;
+           variable_2 : constrained_pin_transition;
+               index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+               index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+        }
+	lu_table_template(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+           variable_1 : related_pin_transition;
+           variable_2 : constrained_pin_transition;
+           index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+           index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+        }
+        power_lut_template(S018V3EBCDSP_X8Y4D32_PR_energy_template_clkslew_load) {
+           variable_1 : input_transition_time;
+           variable_2 : total_output_net_capacitance;
+               index_1 ("1000, 1001");
+               index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+        }
+        power_lut_template(S018V3EBCDSP_X8Y4D32_PR_energy_template_sigslew_load) {
+           variable_1 : input_transition_time;
+           variable_2 : total_output_net_capacitance;
+           index_1 ("1000, 1001");
+           index_2 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+        }
+        power_lut_template(S018V3EBCDSP_X8Y4D32_PR_energy_template_load) {
+           variable_1 : total_output_net_capacitance;
+           index_1 ("1000, 1001, 1002, 1003, 1004, 1005, 1006");
+        }
+        power_lut_template(S018V3EBCDSP_X8Y4D32_PR_energy_template_clkslew) {
+           variable_1 : input_transition_time;
+               index_1 ("1000, 1001");
+        }
+        power_lut_template(S018V3EBCDSP_X8Y4D32_PR_energy_template_sigslew) {
+           variable_1 : input_transition_time;
+               index_1 ("1000, 1001");
+        }
+	library_features(report_delay_calculation);
+	type (S018V3EBCDSP_X8Y4D32_PR_DATA) {
+		base_type : array ;
+		data_type : bit ;
+		bit_width : 32;
+		bit_from : 31;
+		bit_to : 0 ;
+		downto : true ;
+	}
+	type (S018V3EBCDSP_X8Y4D32_PR_ADDRESS) {
+		base_type : array ;
+		data_type : bit ;
+		bit_width : 5;
+		bit_from : 4;
+		bit_to : 0 ;
+		downto : true ;
+	}
+	type (S018V3EBCDSP_X8Y4D32_PR_S) {
+		base_type : array ;
+		data_type : bit ;
+		bit_width : 4;
+		bit_from : 3;
+		bit_to : 0 ;
+		downto : true ;
+	}
+
+
+cell(S018V3EBCDSP_X8Y4D32_PR) {
+	area		 : 41059.000;
+	dont_use	 : TRUE;
+	dont_touch	 : TRUE;
+        interface_timing : TRUE;
+	memory() {
+		type : ram;
+		address_width : 5;
+		word_width : 32;
+	}
+
+        bus(Q)  {
+                bus_type : S018V3EBCDSP_X8Y4D32_PR_DATA;
+		direction : output;
+		max_capacitance : 1.720;
+                memory_read() {
+			address : A;
+		}
+                timing() {
+                        related_pin :   "CLK" ;
+                        timing_type : rising_edge ;
+                        timing_sense : non_unate;
+                        cell_rise(S018V3EBCDSP_X8Y4D32_PR_mem_out_delay_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.000, 0.060, 0.120, 0.240, 0.560, 1.120, 1.720");
+                        values(\
+			"0.789, 0.811, 0.830, 0.868, 0.966, 1.139, 1.324",\
+			"0.790, 0.812, 0.831, 0.869, 0.968, 1.140, 1.325",\
+			"0.780, 0.803, 0.822, 0.859, 0.958, 1.130, 1.316",\
+			"0.748, 0.770, 0.789, 0.826, 0.925, 1.097, 1.283",\
+			"0.669, 0.692, 0.711, 0.748, 0.847, 1.020, 1.205",\
+			"0.582, 0.604, 0.623, 0.660, 0.759, 0.932, 1.117",\
+			"0.511, 0.534, 0.553, 0.590, 0.689, 0.862, 1.047"\
+                        );
+                        }
+                        rise_transition(S018V3EBCDSP_X8Y4D32_PR_mem_out_slew_template) {
+                        index_1("0.000, 0.060, 0.120, 0.240, 0.560, 1.120, 1.720");
+			values("0.023, 0.061, 0.098, 0.176, 0.386, 0.757, 1.155");
+                        }
+                        cell_fall(S018V3EBCDSP_X8Y4D32_PR_mem_out_delay_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.000, 0.060, 0.120, 0.240, 0.560, 1.120, 1.720");
+                        values(\
+			"0.794, 0.819, 0.837, 0.871, 0.960, 1.118, 1.286",\
+			"0.795, 0.820, 0.838, 0.872, 0.961, 1.119, 1.287",\
+			"0.785, 0.810, 0.828, 0.862, 0.952, 1.109, 1.277",\
+			"0.753, 0.778, 0.796, 0.829, 0.919, 1.076, 1.245",\
+			"0.674, 0.699, 0.717, 0.751, 0.841, 0.998, 1.166",\
+			"0.587, 0.612, 0.630, 0.663, 0.753, 0.910, 1.079",\
+			"0.516, 0.541, 0.560, 0.593, 0.683, 0.840, 1.008"\
+                        );
+                        }
+                        fall_transition(S018V3EBCDSP_X8Y4D32_PR_mem_out_slew_template) {
+                        index_1("0.000, 0.060, 0.120, 0.240, 0.560, 1.120, 1.720");
+			values("0.034, 0.058, 0.083, 0.137, 0.293, 0.572, 0.873");
+                        }
+                }
+        }
+        pin(CLK)   {
+		direction : input;
+		capacitance : 0.127;
+                clock : true;
+                max_transition       : 1.500;
+                min_pulse_width_high : 0.100 ;
+                min_pulse_width_low  : 0.250 ;
+                min_period           : 1.506 ;
+
+                internal_power(){
+                        when : "(!CEN & ! \
+                                (WEN) \
+                                ) \
+                                 ";
+                        rise_power(S018V3EBCDSP_X8Y4D32_PR_energy_template_clkslew) {
+                        index_1 ("0.000, 1.000");
+                        values ("240.695, 240.695")
+                        }
+                        fall_power(S018V3EBCDSP_X8Y4D32_PR_energy_template_clkslew) {
+                        index_1 ("0.000, 1.000");
+                        values ("0.000, 0.000")
+                        }
+                }
+                internal_power(){
+                        when : "(!CEN & \
+                                (WEN) \
+                                ) \
+                                 ";
+                        rise_power(S018V3EBCDSP_X8Y4D32_PR_energy_template_clkslew) {
+                        index_1 ("0.000, 1.000");
+                        values ("123.153, 123.153")
+                        }
+                        fall_power(S018V3EBCDSP_X8Y4D32_PR_energy_template_clkslew) {
+                        index_1 ("0.000, 1.000");
+                        values ("0.000, 0.000")
+                        }
+                }
+                internal_power(){
+                        when : "(CEN)";
+                        rise_power(S018V3EBCDSP_X8Y4D32_PR_energy_template_clkslew) {
+                        index_1 ("0.000, 1.000");
+                        values ("0.007, 0.007")
+                        }
+                        fall_power(S018V3EBCDSP_X8Y4D32_PR_energy_template_clkslew) {
+                        index_1 ("0.000, 1.000");
+                        values ("0.000, 0.000")
+                        }
+                }
+        }
+
+        pin(CEN)   {
+                direction : input;
+                capacitance : 0.015;
+                timing() {
+                        related_pin     : CLK;
+                        timing_type     : setup_rising ;
+                        rise_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+			"0.241, 0.247, 0.247, 0.238, 0.214, 0.178, 0.147",\
+			"0.239, 0.245, 0.246, 0.240, 0.210, 0.173, 0.144",\
+			"0.245, 0.251, 0.252, 0.242, 0.215, 0.186, 0.155",\
+			"0.274, 0.278, 0.281, 0.272, 0.247, 0.206, 0.182",\
+			"0.351, 0.356, 0.358, 0.344, 0.322, 0.281, 0.252",\
+			"0.443, 0.445, 0.447, 0.436, 0.406, 0.368, 0.339",\
+			"0.516, 0.517, 0.514, 0.505, 0.474, 0.433, 0.407"\
+                        );
+                        }
+                        fall_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+			"0.279, 0.302, 0.330, 0.379, 0.465, 0.550, 0.612",\
+			"0.286, 0.308, 0.337, 0.384, 0.472, 0.557, 0.618",\
+			"0.308, 0.330, 0.359, 0.406, 0.494, 0.578, 0.637",\
+			"0.353, 0.371, 0.398, 0.449, 0.537, 0.621, 0.684",\
+			"0.432, 0.449, 0.479, 0.531, 0.617, 0.702, 0.765",\
+			"0.500, 0.520, 0.549, 0.598, 0.689, 0.775, 0.838",\
+			"0.547, 0.566, 0.595, 0.648, 0.738, 0.824, 0.888"\
+                        );
+                        }
+                } 
+                timing() {
+                        related_pin     : CLK;
+                        timing_type     : hold_rising ;
+                        rise_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100"\
+                        );
+                        }
+                        fall_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100",\
+			"0.100, 0.100, 0.100, 0.100, 0.100, 0.100, 0.100"\
+                        );
+                        }
+               }
+        }
+       
+
+
+        pin(WEN){
+                direction : input;
+                capacitance : 0.008;
+                timing() {
+                        related_pin     : CLK;
+                        timing_type     : setup_rising ;
+                        rise_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+			"0.136, 0.145, 0.150, 0.149, 0.134, 0.110, 0.090",\
+			"0.134, 0.143, 0.148, 0.147, 0.132, 0.108, 0.088",\
+			"0.142, 0.152, 0.157, 0.156, 0.142, 0.117, 0.097",\
+			"0.171, 0.180, 0.185, 0.185, 0.169, 0.145, 0.125",\
+			"0.245, 0.254, 0.259, 0.258, 0.244, 0.219, 0.199",\
+			"0.330, 0.340, 0.344, 0.344, 0.329, 0.306, 0.285",\
+			"0.398, 0.408, 0.413, 0.413, 0.398, 0.374, 0.353"\
+                        );
+                        }
+                        fall_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+                        "0.128, 0.149, 0.177, 0.223, 0.304, 0.378, 0.432",\
+			"0.126, 0.148, 0.175, 0.221, 0.302, 0.377, 0.430",\
+			"0.135, 0.156, 0.183, 0.230, 0.311, 0.385, 0.439",\
+			"0.163, 0.185, 0.212, 0.258, 0.339, 0.413, 0.467",\
+			"0.238, 0.259, 0.286, 0.332, 0.413, 0.488, 0.541",\
+			"0.323, 0.344, 0.371, 0.418, 0.499, 0.573, 0.626",\
+			"0.391, 0.412, 0.440, 0.486, 0.567, 0.641, 0.695"\
+                        );
+                        }
+                } 
+                timing() {
+                        related_pin     : CLK;
+                        timing_type     : hold_rising ;
+                        rise_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+			"0.284, 0.275, 0.275, 0.282, 0.310, 0.344, 0.372",\
+			"0.285, 0.277, 0.276, 0.284, 0.312, 0.346, 0.374",\
+			"0.277, 0.268, 0.267, 0.275, 0.303, 0.338, 0.366",\
+			"0.248, 0.240, 0.239, 0.247, 0.274, 0.309, 0.337",\
+			"0.174, 0.166, 0.165, 0.173, 0.201, 0.235, 0.263",\
+			"0.089, 0.080, 0.080, 0.087, 0.115, 0.150, 0.178",\
+			"0.039, 0.039, 0.039, 0.039, 0.047, 0.081, 0.109"\
+                        );
+                        }
+                        fall_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+			"0.220, 0.199, 0.173, 0.131, 0.055, 0.000, 0.000",\
+			"0.222, 0.201, 0.175, 0.132, 0.056, 0.000, 0.000",\
+			"0.213, 0.192, 0.166, 0.124, 0.048, 0.000, 0.000",\
+			"0.185, 0.164, 0.138, 0.095, 0.019, 0.000, 0.000",\
+			"0.111, 0.090, 0.064, 0.021, 0.000, 0.000, 0.000",\
+			"0.026, 0.004, 0.000, 0.000, 0.000, 0.000, 0.000",\
+			"0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000"\
+                        );
+                        }
+               }
+        }
+
+
+        bus(A)   {
+                bus_type : S018V3EBCDSP_X8Y4D32_PR_ADDRESS;
+                direction : input;
+                capacitance : 0.016;
+                timing() {
+                        related_pin     : CLK;
+                        timing_type     : setup_rising ;
+                        rise_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+                        "0.470, 0.483, 0.491, 0.497, 0.495, 0.485, 0.474",\
+			"0.468, 0.481, 0.489, 0.495, 0.493, 0.483, 0.472",\
+			"0.477, 0.490, 0.498, 0.504, 0.502, 0.492, 0.481",\
+			"0.505, 0.518, 0.526, 0.533, 0.530, 0.520, 0.509",\
+			"0.579, 0.592, 0.600, 0.606, 0.605, 0.594, 0.583",\
+			"0.665, 0.677, 0.685, 0.692, 0.690, 0.679, 0.669",\
+			"0.733, 0.746, 0.754, 0.760, 0.758, 0.748, 0.737"\
+			);
+                        }
+                        fall_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+                        "0.509, 0.529, 0.554, 0.593, 0.662, 0.723, 0.767",\
+			"0.507, 0.527, 0.552, 0.592, 0.660, 0.722, 0.765",\
+			"0.516, 0.536, 0.561, 0.600, 0.669, 0.730, 0.773",\
+			"0.544, 0.564, 0.589, 0.629, 0.697, 0.758, 0.802",\
+			"0.618, 0.639, 0.663, 0.703, 0.771, 0.833, 0.876",\
+			"0.704, 0.724, 0.749, 0.788, 0.857, 0.918, 0.961",\
+			"0.772, 0.793, 0.817, 0.857, 0.925, 0.987, 1.030"\
+			);
+                        }
+                } 
+                timing() {
+                        related_pin     : CLK;
+                        timing_type     : hold_rising ;
+                        rise_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+                        "0.312, 0.302, 0.298, 0.299, 0.313, 0.332, 0.348",\
+			"0.314, 0.304, 0.300, 0.301, 0.314, 0.334, 0.350",\
+			"0.305, 0.295, 0.292, 0.292, 0.305, 0.325, 0.341",\
+			"0.277, 0.267, 0.263, 0.264, 0.277, 0.296, 0.313",\
+			"0.203, 0.193, 0.189, 0.190, 0.203, 0.222, 0.239",\
+			"0.118, 0.107, 0.104, 0.104, 0.118, 0.137, 0.154",\
+			"0.069, 0.069, 0.069, 0.069, 0.069, 0.069, 0.085"\
+			);
+                        }
+                        fall_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+                        "0.277, 0.257, 0.235, 0.200, 0.139, 0.085, 0.048",\
+			"0.279, 0.259, 0.237, 0.202, 0.141, 0.087, 0.048",\
+			"0.270, 0.250, 0.229, 0.193, 0.132, 0.078, 0.048",\
+			"0.242, 0.222, 0.200, 0.165, 0.104, 0.049, 0.048",\
+			"0.168, 0.147, 0.126, 0.091, 0.048, 0.048, 0.048",\
+			"0.083, 0.062, 0.048, 0.048, 0.048, 0.048, 0.048",\
+			"0.048, 0.048, 0.048, 0.048, 0.048, 0.048, 0.048"\
+			);
+                        }
+               }
+                internal_power(){
+                        when : "CEN";
+                        rise_power(S018V3EBCDSP_X8Y4D32_PR_energy_template_sigslew) {
+                        index_1 ("0.000, 1.000");
+                        values ("0.219, 0.219")
+                        }
+                        fall_power(S018V3EBCDSP_X8Y4D32_PR_energy_template_sigslew) {
+                        index_1 ("0.000, 1.000");
+                        values ("0.219, 0.219")
+                        }
+                }
+        }
+        bus(D)   {
+                bus_type : S018V3EBCDSP_X8Y4D32_PR_DATA;
+                memory_write() {
+                        address : A;
+                        clocked_on : "CLK";
+                }
+                direction : input;
+                capacitance : 0.006;
+                timing() {
+                        related_pin     : CLK;
+                        timing_type     : setup_rising ;
+                        rise_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+                        "0.730, 0.736, 0.736, 0.731, 0.712, 0.685, 0.662",\
+			"0.728, 0.734, 0.735, 0.730, 0.710, 0.683, 0.660",\
+			"0.737, 0.742, 0.743, 0.739, 0.719, 0.692, 0.669",\
+			"0.765, 0.771, 0.772, 0.767, 0.747, 0.720, 0.697",\
+			"0.839, 0.845, 0.846, 0.841, 0.821, 0.794, 0.771",\
+			"0.925, 0.930, 0.931, 0.926, 0.906, 0.879, 0.857",\
+			"0.993, 0.999, 0.999, 0.994, 0.974, 0.948, 0.924"\
+			);
+                        }
+                        fall_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+                        "0.661, 0.683, 0.710, 0.757, 0.839, 0.916, 0.970",\
+			"0.659, 0.681, 0.708, 0.755, 0.837, 0.914, 0.968",\
+			"0.668, 0.690, 0.717, 0.764, 0.846, 0.922, 0.977",\
+			"0.696, 0.718, 0.745, 0.792, 0.874, 0.951, 1.005",\
+			"0.771, 0.792, 0.819, 0.866, 0.949, 1.025, 1.079",\
+			"0.856, 0.877, 0.904, 0.952, 1.034, 1.110, 1.164",\
+			"0.924, 0.945, 0.973, 1.020, 1.102, 1.179, 1.233"\
+			);
+                        }
+                } 
+                timing() {
+                        related_pin     : CLK;
+                        timing_type     : hold_rising ;
+                        rise_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+                        "0.113, 0.108, 0.107, 0.112, 0.132, 0.159, 0.182",\
+			"0.115, 0.110, 0.109, 0.114, 0.134, 0.161, 0.184",\
+			"0.107, 0.101, 0.100, 0.105, 0.125, 0.152, 0.175",\
+			"0.078, 0.073, 0.072, 0.077, 0.097, 0.124, 0.147",\
+			"0.004, 0.000, 0.000, 0.003, 0.023, 0.050, 0.073",\
+			"0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000",\
+			"0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000"\
+			);
+                        }
+                        fall_constraint(S018V3EBCDSP_X8Y4D32_PR_constraint_template) {
+                        index_1("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        index_2("0.020, 0.100, 0.200, 0.400, 0.800, 1.200, 1.500");
+                        values(\
+                        "0.132, 0.110, 0.083, 0.036, 0.000, 0.000, 0.000",\
+			"0.134, 0.112, 0.085, 0.038, 0.000, 0.000, 0.000",\
+			"0.125, 0.104, 0.077, 0.030, 0.000, 0.000, 0.000",\
+			"0.097, 0.075, 0.048, 0.001, 0.000, 0.000, 0.000",\
+			"0.022, 0.001, 0.000, 0.000, 0.000, 0.000, 0.000",\
+			"0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000",\
+			"0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000"\
+			);
+                        }
+               }
+        }
+        cell_leakage_power : 0.002011 ;
+}
+}
